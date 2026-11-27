@@ -4,7 +4,7 @@ import { nav, site } from "@/lib/site";
 export function Footer() {
   const c = site.contact;
   return (
-    <footer className="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+    <footer className="footer closing footer--visit" id="contact" aria-labelledby="close-h" style={{ "--hm": 2 } as React.CSSProperties}>
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
@@ -19,8 +19,8 @@ export function Footer() {
         <div className="closing__links">
           <div className="grid">
             <div className="span-6 stack-4">
-              <address className="footer__address">Owaisi Colony, Tolichowki</address>
-              <p>{c.addressLines[0]}, MD Lines Road, beside One More Bakers and Sweets, Hyderabad 500008.</p>
+              <address className="footer__address">{c.area}</address>
+              <p>{c.directions}</p>
               <p><a className="link" href={c.mapsHref} target="_blank" rel="noopener noreferrer">Get directions</a></p>
             </div>
             <div className="span-6 start-7 stack-4">

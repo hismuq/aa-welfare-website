@@ -16,3 +16,5 @@
 .links-foot { font-size: var(--t-label); color: var(--muted); margin-top: var(--s-4); }
 .center { text-align: center; }
 .closing__links a { overflow-wrap: anywhere; }
+.funds { margin-top: var(--s-6); }
+@media (max-width: 639px) { #committee .seal { display: none; } }

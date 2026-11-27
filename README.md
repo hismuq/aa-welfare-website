@@ -44,13 +44,29 @@ Before going live:
 1. Update the `committee` list in `lib/site.ts` once the change in office bearers has been approved
    and filed with the Registrar.
 2. Set `site.url` to the real domain.
-3. If the phone number is not on WhatsApp, remove the WhatsApp links in `app/page.tsx` and `app/links/page.tsx`.
+3. "Send a WhatsApp message" is the site's main button (header, hero, footer and the phone bar, all
+   using `site.contact.whatsappHref` and `site.mainAction`). If the number is not on WhatsApp, change
+   those two values in `lib/site.ts` and the link in `app/links/page.tsx`.
+4. `public/share.jpg` (the picture shown when the link is shared) is a screenshot of the home page's
+   first screen; it only works once `site.url` is the real domain.
 
-## Brand
+## Photos
 
-Colours and fonts are in the top of `app/globals.css`:
-teal `#0B5A55`, deep teal `#083F3C`, gold `#C8932E`, mint `#EAF3F0`, ink `#1B2524`;
-Plus Jakarta Sans (headings) and Inter (body). Logo files are in `public/`.
+The home page has two photo slots. Drop the Society's own photographs into `public/photos/` and rebuild:
+
+| File | Where it shows |
+|---|---|
+| `public/photos/work.jpg` | beside "Education, elder care and welfare services" (4:5 or 4:3) |
+| `public/photos/committee.jpg` | beside the committee list, in place of the seal (4:5 or 4:3) |
+
+A slot with no file simply does not render.
+
+## Brand and layout
+
+The page is built on the taste-skill 2.5.1 design kit, copied into `public/assets/` (do not edit those
+files). The palette and font are the `:root` block in `app/layout.tsx`: ground `#FAFBFA`, mint surface
+`#EAF3F0`, ink `#1B2524`, teal accent `#0B5A55`; the Geist typeface. Page-specific CSS is in
+`app/globals.css`. Logo files are in `public/`.
 
 ## Contributions policy
 

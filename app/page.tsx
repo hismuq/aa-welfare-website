@@ -40,7 +40,7 @@ export default function Home() {
               <h1 id="hero-h">Welfare society for Tolichowki, Hyderabad</h1>
               <p className="hero__lead">
                 Members of {site.name} run education, elder care and community work from Owaisi Colony.
-                Office bearers are unpaid, and the Society takes no public donations.
+                Office bearers are not paid from Society funds, and the Society takes no public donations.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href={c.whatsappHref}>{site.mainAction}{arrow}</a>
@@ -93,7 +93,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="committee-h">The team that runs the Society</h2>
-              <p>The executive committee as filed with NGO Darpan in November 2023. Office bearers are not paid from Society funds.</p>
+              <p>The executive committee as filed with NGO Darpan in November 2023.</p>
             </div>
             <div className="grid grid--top">
               <div className="span-5">
@@ -116,14 +116,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section ground-surface" id="membership" aria-labelledby="membership-h" style={{ "--hm": 2 } as React.CSSProperties}>
+        <section className="section ground-surface" id="membership" aria-labelledby="membership-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="membership-h">Membership, funds and registration</h2>
-              <p>The Society is funded only by its members and their families. It does not collect donations from the public.</p>
             </div>
             <div className="grid grid--top">
-              <div className="span-4 stack-4">
+              <div className="span-6 stack-4">
                 <p className="t-label">Joining</p>
                 <ul className="rows">
                   <li><span className="rows__name">Who can join</span><span className="rows__value">{m.eligibility}</span></li>
@@ -131,24 +130,23 @@ export default function Home() {
                   <li><span className="rows__name">Admission fee</span><span className="rows__value">{m.admissionFee}</span></li>
                   <li><span className="rows__name">Subscription</span><span className="rows__value">{m.subscription}</span></li>
                 </ul>
-                <p>Members pay by bank transfer and get a numbered receipt from the Treasurer.</p>
               </div>
-              <div className="span-4 stack-4">
-                <p className="t-label">How funds are handled</p>
-                <ul className="rows">
-                  {principles.map((p) => (<li key={p}><span className="rows__name">{p}</span></li>))}
-                </ul>
-              </div>
-              <div className="span-4 stack-4" id="registration">
+              <div className="span-6 start-7 stack-4" id="registration">
                 <p className="t-label">Registration</p>
                 <ul className="rows">
                   <li><span className="rows__name">Regd. No.</span><span className="rows__value">{r.number}</span></li>
                   <li><span className="rows__name">Registered on</span><span className="rows__value">{r.date}</span></li>
                   <li><span className="rows__name">Act</span><span className="rows__value">Telangana, 2001</span></li>
-                  <li><span className="rows__name">NGO Darpan ID</span><span className="rows__value">{r.darpanId}</span></li>
+                  <li><span className="rows__name">Darpan ID</span><span className="rows__value">{r.darpanId}</span></li>
                 </ul>
                 <div className="btn-row"><a className="btn btn--secondary" href={site.darpanHref} target="_blank" rel="noopener noreferrer">Check on NGO Darpan</a></div>
               </div>
+            </div>
+            <div className="stack-4 funds">
+              <p className="t-label">How funds are handled</p>
+              <ul className="rows">
+                {principles.map((p) => (<li key={p}><span className="rows__name">{p}</span></li>))}
+              </ul>
             </div>
           </div>
         </section>
