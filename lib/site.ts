@@ -20,6 +20,8 @@ export const site = {
     phoneHref: "tel:+917032370071",
     whatsappHref: "https://wa.me/917032370071",
     email: "aandawelfaresociety@gmail.com",
+    area: "Owaisi Colony, Tolichowki",
+    directions: "H.No. 9-4-87/59-1, Second Floor, MD Lines Road, beside One More Bakers and Sweets, Hyderabad 500008.",
     addressLines: [
       "H.No. 9-4-87/59-1, Second Floor",
       "Beside One More Bakers and Sweets",

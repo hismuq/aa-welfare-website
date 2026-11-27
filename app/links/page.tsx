@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
 import { Icon, type IconName } from "@/components/Icon";
 import { site } from "@/lib/site";
@@ -28,7 +27,7 @@ export default function Links() {
               <Icon name={i.icon} /> {i.label}
             </a>
           ))}
-          <Link href="/" className="link-btn">Visit our website</Link>
+          <a href="/" className="link-btn">Visit our website</a>
         </div>
         <p className="links-note">
           Members only: contributions are accepted from members and their families by bank transfer
