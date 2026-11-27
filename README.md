@@ -9,7 +9,7 @@ Built with Next.js (App Router) and TypeScript, exported as a static site, so it
 
 | Path | What it is |
 |---|---|
-| `/` | Home: about, focus areas, commitments, committee, membership, registration, contact |
+| `/` | Home: registration, about, work, committee, membership, how funds are used, contact |
 | `/links/` | Phone-friendly link page for WhatsApp, Instagram or visiting cards |
 
 ## Run it on your computer
@@ -49,13 +49,13 @@ scripts fail to load. GitHub Pages cannot send custom security headers (HSTS, fr
 
 ## Updating content
 
-Almost everything (address, phone, registration, committee, membership fees, focus areas) lives in
-**`lib/site.ts`**. Edit that file, rebuild, and re-upload.
+Almost everything (address, phone, registration, the About text, how the Society is funded, committee,
+membership fees, focus areas) lives in **`lib/site.ts`**. Edit that file, rebuild, and re-upload.
 
 Before going live:
 
-1. Update the `committee` list in `lib/site.ts` once the change in office bearers has been approved
-   and filed with the Registrar.
+1. Update the `committee` list and `committeeFiled` (the month it was filed) in `lib/site.ts` once the
+   change in office bearers has been approved and filed with the Registrar.
 2. Set `site.url` to the real domain.
 3. "Send a WhatsApp message" is the site's main button (header, hero, footer and the phone bar, all
    using `site.contact.whatsappHref` and `site.mainAction`). If the number is not on WhatsApp, change
@@ -69,17 +69,18 @@ The home page has two photo slots. Drop the Society's own photographs into `publ
 
 | File | Where it shows |
 |---|---|
-| `public/photos/work.jpg` | beside "Education, elder care and welfare services" (4:5 or 4:3) |
-| `public/photos/committee.jpg` | beside the committee list, in place of the seal (4:5 or 4:3) |
+| `public/photos/work.jpg` | under "What we do" (4:5; other shapes are cropped to fit) |
+| `public/photos/committee.jpg` | under the committee list (4:5; other shapes are cropped to fit) |
 
 A slot with no file simply does not render.
 
 ## Brand and layout
 
-The page is built on the taste-skill 2.5.1 design kit, copied into `public/assets/` (do not edit those
-files). The palette and font are the `:root` block in `app/layout.tsx`: ground `#FAFBFA`, mint surface
-`#EAF3F0`, ink `#1B2524`, teal accent `#0B5A55`; the Geist typeface. Page-specific CSS is in
-`app/globals.css`. Logo files are in `public/`.
+The look is written down in [DESIGN.md](DESIGN.md): the page reads like the Society's register, typed in
+Atkinson Hyperlegible and stamped with its seal. It is built on the taste-skill 2.5.1 design kit, copied
+into `public/assets/` (do not edit those files). Colours, fonts and type sizes are the `:root` block in
+`app/layout.tsx` (the fonts load through `next/font`); page CSS is in `app/globals.css`. Logo files and the
+seal are in `public/`.
 
 ## Contributions policy
 

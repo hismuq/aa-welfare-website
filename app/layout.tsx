@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { KitScripts } from "@/components/KitScripts";
+
+const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--face-text", display: "swap" });
+const mono = Atkinson_Hyperlegible_Mono({ subsets: ["latin"], variable: "--face-mono", display: "swap" });
 
 const description = `${site.name} runs education, elder care and community welfare work in Tolichowki, Hyderabad. Registered society No. ${site.registration.number}.`;
 
@@ -22,41 +26,43 @@ export const metadata: Metadata = {
   other: { "site-kind": "other", "page-type": "service" },
 };
 
-export const viewport: Viewport = { themeColor: "#fafbfa", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#fbfcfb", viewportFit: "cover" };
 
-const palette = `:root {
-  --p-bg: #fafbfa; --p-surface: #eaf3f0; --p-ink: #1b2524; --p-muted: #676e6d;
-  --p-accent: #0b5a55; --p-accent-ink: #fafbfa; --p-action: #0b5a55; --p-action-ink: #fafbfa;
-  --p-inv-bg: #1b2524; --p-inv-surface: #283230; --p-inv-ink: #fafbfa; --p-inv-muted: #9da2a1;
-  --p-inv-accent: #fafbfa; --p-inv-accent-ink: #1b2524; --p-inv-action: #fafbfa; --p-inv-action-ink: #1b2524;
-  --font-display: "Geist", system-ui, sans-serif;
-  --font-text: "Geist", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-}`;
-
-const enter =
-  "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
-  "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
+const tokens = `:root {
+  --p-bg: #fbfcfb; --p-surface: #eef4f1; --p-ink: #12211f; --p-muted: #4e5f5b;
+  --p-accent: #0b5a55; --p-accent-ink: #fbfcfb; --p-action: #0b5a55; --p-action-ink: #fbfcfb;
+  --p-inv-bg: #0b5a55; --p-inv-surface: #08433f; --p-inv-ink: #fbfcfb; --p-inv-muted: #c4d8d3;
+  --p-inv-accent: #e2b65c; --p-inv-accent-ink: #0b5a55; --p-inv-action: #fbfcfb; --p-inv-action-ink: #0b5a55;
+  --rule: #cfdbd7; --foil: #e2b65c;
+  --font-display: var(--face-text), system-ui, sans-serif;
+  --font-text: var(--face-text), system-ui, sans-serif;
+  --font-mono: var(--face-mono), ui-monospace, monospace;
+  --display-weight: 650;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+  --t-display: clamp(48px, 5.333vw + 27.2px, 104px);
+  --t-statement: clamp(28px, 1.905vw + 20.57px, 48px);
+  --t-h1: var(--t-display);
+  --t-h2: clamp(22px, 0.952vw + 18.29px, 32px);
+  --t-h3: clamp(20px, 0.571vw + 17.77px, 26px);
+  --t-lead: clamp(19px, 0.381vw + 17.51px, 23px);
+  --t-body: clamp(18px, 0.095vw + 17.63px, 19px);
+  --t-small: 16px;
+  --t-label: 15px;
+  --sec-pad: 96px;
+}
+@media (max-width: 639px) { :root { --sec-pad: 64px; } }`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion="" suppressHydrationWarning>
+    <html lang="en" className={`${text.variable} ${mono.variable}`} data-type="service" data-radius="sharp" data-buttons="block" data-motion="" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" />
         <link rel="stylesheet" href="/assets/system.css" />
         <link rel="stylesheet" href="/assets/ui/cards.css" />
         <link rel="stylesheet" href="/assets/motion/motion.css" />
         <link rel="stylesheet" href="/assets/layout/layout.css" />
         <link rel="stylesheet" href="/assets/icons/icon.css" />
-        <style dangerouslySetInnerHTML={{ __html: palette }} />
-        <script dangerouslySetInnerHTML={{ __html: enter }} />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+        <style dangerouslySetInnerHTML={{ __html: tokens }} />
       </head>
       <body>
         {children}

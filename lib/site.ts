@@ -5,6 +5,9 @@ export const site = {
   registeredName: "A AND A WELFARE SOCIETY",
   mainAction: "Send a WhatsApp message",
   tagline: "Education, elder care and community welfare in Tolichowki, Hyderabad.",
+  about:
+    "Neighbours in Tolichowki founded the Society in 2023 to keep its members united, help poor and needy people get an education, and solve problems in the community on social grounds.",
+  funding: "Its own members and their families. The Society takes no public donations.",
   url: "https://aandawelfare.org", // TODO: replace with your real domain once bought
 
   registration: {
@@ -28,6 +31,10 @@ export const site = {
       "Owaisi Colony, MD Lines Road",
       "Tolichowki, Hyderabad 500008, Telangana",
     ],
+    locality: "Hyderabad",
+    postalCode: "500008",
+    region: "Telangana",
+    country: "IN",
     mapsHref:
       "https://maps.google.com/?q=Owaisi+Colony+MD+Lines+Road+Tolichowki+Hyderabad+500008",
   },
@@ -42,28 +49,27 @@ export const site = {
   },
 };
 
-export type FocusArea = { title: string; short: string; text: string };
+export type FocusArea = { title: string; text: string };
 
 export const focusAreas: FocusArea[] = [
   {
     title: "Education and literacy",
-    short: "Learning for needy families",
     text: "Helping poor and needy people learn, so they can stand on their own as responsible citizens.",
   },
   {
     title: "Elder care",
-    short: "Support for older neighbours",
     text: "Looking after the elderly in our community with support, company and help when it is needed.",
   },
   {
     title: "Community welfare",
-    short: "Local problems, solved together",
     text: "Keeping our community united and solving its problems on social grounds, together.",
   },
 ];
 
 // Governing body as registered (NGO Darpan, last updated 29-11-2023).
 // TODO: update this list once the change in office bearers is approved and filed with the Registrar.
+export const committeeFiled = "November 2023";
+
 export const committee: { name: string; role: string }[] = [
   { name: "Mirza Akram Ali Baig", role: "President" },
   { name: "Amatul Hai Husna", role: "Vice President" },
@@ -81,8 +87,8 @@ export const principles: string[] = [
 ];
 
 export const nav = [
-  { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#committee", label: "Committee" },
   { href: "#membership", label: "Membership" },
+  { href: "#contact", label: "Contact" },
 ];
