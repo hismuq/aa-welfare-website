@@ -1,13 +1,18 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { LogoMark } from "@/components/Logo";
-import { Icon } from "@/components/Icon";
 import { committee, focusAreas, principles, site } from "@/lib/site";
+import { photo } from "@/lib/photos";
+
+const arrow = (
+  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+);
 
 export default function Home() {
   const r = site.registration;
   const c = site.contact;
   const m = site.membership;
+  const workPhoto = photo("work");
+  const committeePhoto = photo("committee");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -27,183 +32,131 @@ export default function Home() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
       <Header />
-      <main id="main">
-        {/* Hero */}
-        <section className="hero">
-          <div className="container hero-grid">
+      <main id="top">
+        <section className="hero hero--statement" data-enter aria-labelledby="hero-h">
+          <div className="wrap"><div className="hero-text hero__in">
             <div>
-              <p className="eyebrow">Registered society · Hyderabad · Since 2023</p>
-              <h1>Serving our neighbourhood, together.</h1>
-              <p className="lead">{site.tagline}</p>
-              <div className="hero-actions">
-                <a className="btn" href="#work">See our work <Icon name="arrow" size={18} /></a>
-                <a className="btn btn-ghost" href="#contact">Contact us</a>
-              </div>
-              <ul className="hero-facts" aria-label="Registration details">
-                <li><span>Regd. No.</span>{r.number}</li>
-                <li><span>NGO Darpan</span>{r.darpanId}</li>
-                <li><span>Office</span>Tolichowki</li>
-              </ul>
-            </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="hero-circle">
-                <LogoMark size={220} />
+              <h1 id="hero-h">Welfare society for Tolichowki, Hyderabad</h1>
+              <p className="hero__lead">
+                Members of {site.name} run education, elder care and community work from Owaisi Colony.
+                Office bearers are unpaid, and the Society takes no public donations.
+              </p>
+              <div className="btn-row">
+                <a className="btn btn--primary" href={c.whatsappHref}>{site.mainAction}{arrow}</a>
+                <a className="btn btn--secondary" href="#work">See our work</a>
               </div>
             </div>
+            <dl className="hero__facts">
+              <div><dt>Registered</dt><dd>{r.date}</dd></div>
+              <div><dt>Regd. No.</dt><dd>{r.number}</dd></div>
+              <div><dt>NGO Darpan ID</dt><dd>{r.darpanId}</dd></div>
+              <div><dt>Admission fee</dt><dd>{m.admissionFee}</dd></div>
+            </dl>
+          </div></div>
+        </section>
+
+        <section className="section statement" id="about" data-moment="word-highlight" aria-label="About us">
+          <div className="wrap">
+            <p className="t-label">About us</p>
+            <p className="mo-wh__text">
+              Neighbours in Tolichowki founded the Society in 2023 to keep its members united, help poor and
+              needy people get an education and solve problems in the community <strong>on social grounds</strong>.
+            </p>
           </div>
         </section>
 
-        {/* About */}
-        <section id="about" className="section">
-          <div className="container two-col">
-            <div>
-              <p className="eyebrow">About us</p>
-              <h2>Rooted in Tolichowki.</h2>
-            </div>
-            <div className="prose">
-              <p>
-                {site.name} was founded in Tolichowki by people who wanted to give back to the
-                community around them. The Society was registered on {r.date} under the {r.act},
-                with its office at Owaisi Colony, MD Lines Road.
-              </p>
-              <p>
-                Our work rests on a few simple aims: to keep our members united, to educate poor and
-                needy people as true citizens, and to solve problems in our community on social grounds.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Work */}
-        <section id="work" className="section section-mint">
-          <div className="container">
-            <p className="eyebrow">Our work</p>
-            <h2>Where we focus</h2>
-            <div className="cards">
-              {focusAreas.map((f) => (
-                <article key={f.title} className="card">
-                  <span className="card-icon"><Icon name={f.icon} size={24} /></span>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section className="section">
-          <div className="container two-col">
-            <div>
-              <p className="eyebrow">How we work</p>
-              <h2>Our commitments</h2>
-              <p className="muted">Written into the Society’s registered memorandum and rules.</p>
-            </div>
-            <ul className="checklist">
-              {principles.map((p) => (
-                <li key={p}><span className="check"><Icon name="check" size={16} /></span>{p}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Committee */}
-        <section id="committee" className="section section-mint">
-          <div className="container">
-            <p className="eyebrow">Governing body</p>
-            <h2>Executive committee</h2>
-            <div className="people">
-              {committee.map((p) => (
-                <div key={p.name} className="person">
-                  <span className="avatar" aria-hidden="true">
-                    {p.name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("")}
-                  </span>
-                  <div>
-                    <p className="person-name">{p.name}</p>
-                    <p className="person-role">{p.role}</p>
-                  </div>
+        <section className="section" id="work" aria-labelledby="work-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className={workPhoto ? "span-5 stack-4" : "span-12 stack-4"}>
+                <div className="section-head">
+                  <h2 id="work-h">Education, elder care and welfare services</h2>
+                  <p>Each one comes from the aims the Society registered in its memorandum.</p>
                 </div>
-              ))}
+                <ul className="rows">
+                  {focusAreas.map((f) => (
+                    <li key={f.title}><span className="rows__name">{f.title}</span><p>{f.text}</p></li>
+                  ))}
+                </ul>
+              </div>
+              {workPhoto && (
+                <div className="frame frame--photo span-6 start-7">
+                  <img className="frame__img" src={workPhoto.src} alt={workPhoto.alt} loading="lazy" data-source="client" data-subject="the Society's work" />
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Membership */}
-        <section id="membership" className="section">
-          <div className="container two-col">
-            <div>
-              <p className="eyebrow">Membership</p>
-              <h2>Joining and contributing</h2>
-              <p className="muted">
-                The Society is supported only by its members and their families. We do not collect
-                donations from the public.
-              </p>
+        <section className="section" id="committee" aria-labelledby="committee-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="committee-h">The team that runs the Society</h2>
+              <p>The executive committee as filed with NGO Darpan in November 2023. Office bearers are not paid from Society funds.</p>
             </div>
-            <div className="member-box">
-              <dl className="facts">
-                <div><dt>Who can join</dt><dd>{m.eligibility}</dd></div>
-                <div><dt>Category</dt><dd>{m.category}</dd></div>
-                <div><dt>Admission fee</dt><dd>{m.admissionFee}</dd></div>
-                <div><dt>Subscription</dt><dd>{m.subscription}</dd></div>
-              </dl>
-              <p className="note">
-                Members contribute by bank transfer to the Society’s account and receive a numbered
-                receipt. Please ask the Treasurer for account details.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Transparency */}
-        <section className="section section-teal">
-          <div className="container trust">
-            <div className="trust-seal" aria-hidden="true">
-              <img src="/seal.svg" alt="" width={150} height={150} />
-            </div>
-            <div>
-              <p className="eyebrow eyebrow-light">Registration</p>
-              <h2>Registered and accountable</h2>
-              <dl className="facts facts-light">
-                <div><dt>Registered name</dt><dd>{site.registeredName}</dd></div>
-                <div><dt>Registration</dt><dd>No. {r.number}, {r.date}</dd></div>
-                <div><dt>Act</dt><dd>{r.act}</dd></div>
-                <div><dt>NGO Darpan ID</dt><dd>{r.darpanId}</dd></div>
-              </dl>
-              <a className="btn btn-gold" href={site.darpanHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="shield" size={18} /> Check on NGO Darpan
-              </a>
+            <div className="grid grid--top">
+              <div className="span-5">
+                <ul className="rows">
+                  {committee.map((p) => (
+                    <li key={p.name}><span className="rows__name">{p.name}</span><span className="rows__value">{p.role}</span></li>
+                  ))}
+                </ul>
+              </div>
+              {committeePhoto ? (
+                <div className="frame frame--photo span-6 start-7">
+                  <img className="frame__img" src={committeePhoto.src} alt={committeePhoto.alt} loading="lazy" data-source="client" data-subject="the committee" />
+                </div>
+              ) : (
+                <div className="seal span-6 start-7">
+                  <img src="/seal.svg" alt={`Seal of ${site.name}`} width={480} height={480} />
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="section">
-          <div className="container">
-            <p className="eyebrow">Contact</p>
-            <h2>Visit or get in touch</h2>
-            <div className="contact-grid">
-              <a className="contact-card" href={c.phoneHref}>
-                <Icon name="phone" /><span><b>Call</b>{c.phone}</span>
-              </a>
-              <a className="contact-card" href={c.whatsappHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="chat" /><span><b>WhatsApp</b>Message us</span>
-              </a>
-              <a className="contact-card" href={`mailto:${c.email}`}>
-                <Icon name="mail" /><span><b>Email</b>{c.email}</span>
-              </a>
-              <a className="contact-card" href={c.mapsHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="pin" /><span><b>Office</b>{c.addressLines[2]}, Tolichowki</span>
-              </a>
+        <section className="section ground-surface" id="membership" aria-labelledby="membership-h" style={{ "--hm": 2 } as React.CSSProperties}>
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="membership-h">Membership, funds and registration</h2>
+              <p>The Society is funded only by its members and their families. It does not collect donations from the public.</p>
             </div>
-            <address className="address">
-              {c.addressLines.map((l) => <span key={l}>{l}</span>)}
-            </address>
+            <div className="grid grid--top">
+              <div className="span-4 stack-4">
+                <p className="t-label">Joining</p>
+                <ul className="rows">
+                  <li><span className="rows__name">Who can join</span><span className="rows__value">{m.eligibility}</span></li>
+                  <li><span className="rows__name">Category</span><span className="rows__value">{m.category}</span></li>
+                  <li><span className="rows__name">Admission fee</span><span className="rows__value">{m.admissionFee}</span></li>
+                  <li><span className="rows__name">Subscription</span><span className="rows__value">{m.subscription}</span></li>
+                </ul>
+                <p>Members pay by bank transfer and get a numbered receipt from the Treasurer.</p>
+              </div>
+              <div className="span-4 stack-4">
+                <p className="t-label">How funds are handled</p>
+                <ul className="rows">
+                  {principles.map((p) => (<li key={p}><span className="rows__name">{p}</span></li>))}
+                </ul>
+              </div>
+              <div className="span-4 stack-4" id="registration">
+                <p className="t-label">Registration</p>
+                <ul className="rows">
+                  <li><span className="rows__name">Regd. No.</span><span className="rows__value">{r.number}</span></li>
+                  <li><span className="rows__name">Registered on</span><span className="rows__value">{r.date}</span></li>
+                  <li><span className="rows__name">Act</span><span className="rows__value">Telangana, 2001</span></li>
+                  <li><span className="rows__name">NGO Darpan ID</span><span className="rows__value">{r.darpanId}</span></li>
+                </ul>
+                <div className="btn-row"><a className="btn btn--secondary" href={site.darpanHref} target="_blank" rel="noopener noreferrer">Check on NGO Darpan</a></div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
       <Footer />
+      <nav className="actionbar" aria-label="Quick actions">
+        <a className="btn btn--primary" href={c.whatsappHref}>{site.mainAction}</a>
+      </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

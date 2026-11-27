@@ -3,6 +3,7 @@
 export const site = {
   name: "A & A Welfare Society",
   registeredName: "A AND A WELFARE SOCIETY",
+  mainAction: "Send a WhatsApp message",
   tagline: "Education, elder care and community welfare in Tolichowki, Hyderabad.",
   url: "https://aandawelfare.org", // TODO: replace with your real domain once bought
 
@@ -39,23 +40,23 @@ export const site = {
   },
 };
 
-export type FocusArea = { title: string; text: string; icon: "book" | "heart" | "home" };
+export type FocusArea = { title: string; short: string; text: string };
 
 export const focusAreas: FocusArea[] = [
   {
-    title: "Education & literacy",
+    title: "Education and literacy",
+    short: "Learning for needy families",
     text: "Helping poor and needy people learn, so they can stand on their own as responsible citizens.",
-    icon: "book",
   },
   {
     title: "Elder care",
+    short: "Support for older neighbours",
     text: "Looking after the elderly in our community with support, company and help when it is needed.",
-    icon: "heart",
   },
   {
     title: "Community welfare",
+    short: "Local problems, solved together",
     text: "Keeping our community united and solving its problems on social grounds, together.",
-    icon: "home",
   },
 ];
 
@@ -78,9 +79,8 @@ export const principles: string[] = [
 ];
 
 export const nav = [
-  { href: "/#about", label: "About" },
-  { href: "/#work", label: "Our work" },
-  { href: "/#committee", label: "Committee" },
-  { href: "/#membership", label: "Membership" },
-  { href: "/#contact", label: "Contact" },
+  { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
+  { href: "#committee", label: "Committee" },
+  { href: "#membership", label: "Membership" },
 ];
