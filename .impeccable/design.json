@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T20:53:33.832Z",
+  "title": "Design System: A & A Welfare Society",
+  "extensions": {
+    "colorMeta": {
+      "register-white": {
+        "role": "neutral",
+        "displayName": "Register White",
+        "canonical": "oklch(99.0% 0.002 145.6)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#232423",
+          "#3F403F",
+          "#5D5E5D",
+          "#7F807F",
+          "#A4A5A4",
+          "#CACBCA",
+          "#EEEEEE"
+        ]
+      },
+      "register-tint": {
+        "role": "neutral",
+        "displayName": "Register Tint",
+        "canonical": "oklch(96.2% 0.007 164.9)",
+        "tonalRamp": [
+          "#090C0B",
+          "#212523",
+          "#3C413F",
+          "#5A5F5C",
+          "#7C827F",
+          "#A0A6A3",
+          "#C7CCC9",
+          "#EDEFEE"
+        ]
+      },
+      "register-ink": {
+        "role": "neutral",
+        "displayName": "Register Ink",
+        "canonical": "oklch(23.3% 0.021 185.3)",
+        "tonalRamp": [
+          "#050D0C",
+          "#182725",
+          "#334341",
+          "#51625F",
+          "#738582",
+          "#97A9A6",
+          "#C0CECC",
+          "#EBF0EF"
+        ]
+      },
+      "register-muted": {
+        "role": "neutral",
+        "displayName": "Register Muted",
+        "canonical": "oklch(47.0% 0.022 179.5)",
+        "tonalRamp": [
+          "#050D0B",
+          "#182824",
+          "#334440",
+          "#51625E",
+          "#738580",
+          "#97A9A5",
+          "#C0CECB",
+          "#EBF0EE"
+        ]
+      },
+      "register-rule": {
+        "role": "neutral",
+        "displayName": "Register Rule",
+        "canonical": "oklch(88.1% 0.014 174.1)",
+        "tonalRamp": [
+          "#070C0B",
+          "#1D2623",
+          "#38423F",
+          "#56605D",
+          "#78837F",
+          "#9CA8A4",
+          "#C4CDCA",
+          "#ECEFEE"
+        ]
+      },
+      "society-teal": {
+        "role": "primary",
+        "displayName": "Society Teal",
+        "canonical": "oklch(42.3% 0.070 188.1)",
+        "tonalRamp": [
+          "#00110F",
+          "#002E2A",
+          "#004B47",
+          "#236A65",
+          "#4A8E88",
+          "#6FB3AD",
+          "#A6D6D0",
+          "#E2F3F1"
+        ]
+      },
+      "society-teal-deep": {
+        "role": "primary",
+        "displayName": "Society Teal Deep",
+        "canonical": "oklch(34.7% 0.057 187.8)",
+        "tonalRamp": [
+          "#00100E",
+          "#002C29",
+          "#114945",
+          "#346863",
+          "#578B86",
+          "#7BB1AB",
+          "#AED4CF",
+          "#E4F2F0"
+        ]
+      },
+      "seal-gold": {
+        "role": "secondary",
+        "displayName": "Seal Gold",
+        "canonical": "oklch(69.7% 0.129 79.2)",
+        "tonalRamp": [
+          "#1D0300",
+          "#431400",
+          "#623300",
+          "#835200",
+          "#A97500",
+          "#CF9A37",
+          "#EBC484",
+          "#FBEDD7"
+        ]
+      },
+      "foil-gold": {
+        "role": "secondary",
+        "displayName": "Foil Gold",
+        "canonical": "oklch(79.8% 0.120 83.4)",
+        "tonalRamp": [
+          "#1A0500",
+          "#3E1900",
+          "#5D3600",
+          "#7D5500",
+          "#A2790F",
+          "#C89D42",
+          "#E6C689",
+          "#F8EDD8"
+        ]
+      },
+      "cover-muted": {
+        "role": "neutral",
+        "displayName": "Cover Muted",
+        "canonical": "oklch(86.6% 0.023 179.1)",
+        "tonalRamp": [
+          "#050D0B",
+          "#182824",
+          "#334440",
+          "#50625E",
+          "#728580",
+          "#96A9A5",
+          "#C0CECB",
+          "#EBF0EE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Society's name in the hero and the foil line on the cover. Nothing else."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The About statement, alone in its section, at most 32ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section side heads in the margin column; the /links and 404 titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The three aims; signatory names at the same size, weight 600."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The memorandum clauses under How funds are used."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Register entries and running text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Desktop nav links from 1280px and the members' note on /links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Margin field names, section notes, signatory roles and the legal line."
+      },
+      "identifier": {
+        "displayName": "Identifier (mono)",
+        "purpose": "Only the NGO Darpan ID and the phone number."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "seal-stamp",
+        "value": "520ms cubic-bezier(.5, 0, .2, 1) 350ms both; 0% opacity 0 scale 1.18, 55% opacity 1 scale .97, 100% opacity 1 scale 1",
+        "purpose": "The only load motion: the seal presses down once (200ms delay on /links). Shown at rest under reduced motion."
+      },
+      {
+        "name": "state-change",
+        "value": "180ms cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Kit default for link colour, nav underline and text-decoration changes."
+      },
+      {
+        "name": "button-hover",
+        "value": "150ms in / 120ms out cubic-bezier(.2, .8, .2, 1); translateY(-1px) with a fine pointer",
+        "purpose": "Kit motion layer: primary fill mixes 84% toward the ground and rises 1px. Colour only under reduced motion."
+      },
+      {
+        "name": "button-press",
+        "value": "90ms; translateY(1px) scale(.985)",
+        "purpose": "Kit motion layer press. No travel under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max 639px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action: Send a WhatsApp message.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Send a WhatsApp message</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:2px;background:#0B5A55;color:#FBFCFB;font:500 19px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;text-decoration:none;transition:background-color 120ms cubic-bezier(.2,.8,.2,1),transform 90ms cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:hover{background:color-mix(in oklab,#0B5A55 84%,#FBFCFB);transform:translateY(-1px);transition-duration:150ms,90ms}.ds-btn-primary:active{transform:translateY(1px) scale(.985)}.ds-btn-primary:focus-visible{outline:2px solid #0B5A55;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Link Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The second action, an underlined text link at button height.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Check on NGO Darpan</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:48px;padding:0 8px;color:#12211F;font:500 19px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in oklab,#12211F 20%,transparent);transition:text-decoration-color 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn-secondary:hover{text-decoration-color:currentColor}.ds-btn-secondary:focus-visible{outline:2px solid #0B5A55;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Mark and name, four section anchors with a draw-in underline, and the primary button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">A &amp; A Welfare Society</a><a class=\"ds-nav-link\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">Committee</a><a class=\"ds-nav-link\" href=\"#\">Membership</a><a class=\"ds-nav-link\" href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:4px;padding:12px 0;background:#FBFCFB;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-nav-logo{margin-right:auto;font-weight:650;color:#12211F;text-decoration:none}.ds-nav-link{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 12px;font-size:15px;font-weight:500;color:#12211F;text-decoration:none}.ds-nav-link::before{content:'';position:absolute;left:12px;right:12px;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 180ms cubic-bezier(.2,.8,.2,1)}.ds-nav-link:hover::before,.ds-nav-link:focus-visible::before{transform:scaleX(1);transform-origin:left}.ds-nav-link:focus-visible{outline:2px solid #0B5A55;outline-offset:3px}"
+    },
+    {
+      "name": "Register Entry",
+      "kind": "custom",
+      "refersTo": "register-entry",
+      "description": "Field name in the margin, entry beside it, hairline beneath, the 2px teal margin line between.",
+      "html": "<dl class=\"ds-entries\"><div class=\"ds-entry\"><dt>Registration</dt><dd>316 of 2023, 19 September 2023</dd></div><div class=\"ds-entry\"><dt>NGO Darpan ID</dt><dd><span class=\"ds-id\">TS/2023/0373333</span></dd></div></dl>",
+      "css": ".ds-entries{margin:0;border-top:1px solid #CFDBD7;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;background:linear-gradient(#0B5A55,#0B5A55) 9.5rem 0/2px 100% no-repeat}.ds-entry{display:grid;grid-template-columns:10rem 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid #CFDBD7}.ds-entry dt{font-size:15px;font-weight:500;line-height:1.35;color:#4E5F5B}.ds-entry dd{margin:0;font-size:19px;line-height:1.45;color:#12211F}.ds-id{font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-size:.95em;font-weight:500}"
+    },
+    {
+      "name": "Membership Record",
+      "kind": "card",
+      "refersTo": "record-block",
+      "description": "The tinted record: rows split 1 : 1.5, tabular figures, square corners, no shadow.",
+      "html": "<dl class=\"ds-record\"><div><dt>Category</dt><dd>General</dd></div><div><dt>Admission fee</dt><dd>&#8377;100</dd></div></dl>",
+      "css": ".ds-record{margin:0;padding:8px 24px;background:#EEF4F1;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-record>div{display:grid;grid-template-columns:1fr 1.5fr;column-gap:24px;align-items:baseline;padding:12px 0;border-bottom:1px solid #CFDBD7}.ds-record>div:last-child{border-bottom:0}.ds-record dt{font-size:15px;font-weight:500;color:#4E5F5B}.ds-record dd{margin:0;font-size:19px;color:#12211F}"
+    },
+    {
+      "name": "Cover",
+      "kind": "custom",
+      "refersTo": "button-on-cover",
+      "description": "The full-bleed teal cover: foil margin line, foil display line, inverted button.",
+      "html": "<footer class=\"ds-cover\"><p class=\"ds-cover-title\">Talk to the Society</p><a class=\"ds-cover-btn\" href=\"#\">Send a WhatsApp message</a></footer>",
+      "css": ".ds-cover{padding:48px 24px;background:#0B5A55;color:#FBFCFB;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;border-left:2px solid #E2B65C}.ds-cover-title{margin:0 0 24px;font-size:48px;font-weight:650;line-height:.98;letter-spacing:-.025em;color:#E2B65C}.ds-cover-btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:2px;background:#FBFCFB;color:#0B5A55;font-size:19px;font-weight:500;text-decoration:none;transition:background-color 180ms cubic-bezier(.2,.8,.2,1)}.ds-cover-btn:hover{background:color-mix(in oklab,#FBFCFB 84%,#0B5A55);transform:translateY(-1px)}.ds-cover-btn:focus-visible{outline:2px solid #FBFCFB;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stamped Register",
+    "overview": "The site is the Society's own register entry. Every fact sits under a named field in a ruled margin, the way the Registrar and NGO Darpan record it, and the entry is stamped once with the Society's real seal. A member arriving from WhatsApp reads the name, the number and the WhatsApp button in one glance; an official or a bank reads the same page as a record they can check line by line.\n\nThe type is chosen for the Society's oldest members. Atkinson Hyperlegible Next was drawn for low-vision readers, and it is set large with real contrast. The two identifiers someone would copy into a form or a dialler, the NGO Darpan ID and the phone number, are typed in its mono. The page is flat and white like a register leaf, ruled in the Society's teal, and it closes on a teal cloth cover with gold foil lettering, the one place where colour owns a whole region.\n\nMotion is one act: the seal presses down once on first load. The margin line, the name and the entries are simply there; nothing else moves on its own. Beyond that there are only the kit's small responses to a pointer or a press: buttons step and press, nav underlines draw in, and the phone menu slides open.",
+    "keyCharacteristics": [
+      "A ledger margin: field names on the left, entries on the right, a 2px margin line between them.",
+      "One stamp: the real seal, once, in the hero (and once on `/links`).",
+      "Large-print type: 18–19px body, 104px display, Atkinson throughout.",
+      "A flat white leaf with hairline rules: no shadows, no cards.",
+      "One committed colour field: the teal cover that closes the page."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is Ink Rule",
+        "body": "Seal Gold lives inside the seal and the mark, and Foil Gold lives only on the teal cover. Neither is ever text on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Field Rule",
+        "body": "The teal cover is the only region that colour owns. Everywhere else, teal is a line, a link or a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Copyable Identifier Rule",
+        "body": "Only the NGO Darpan ID and the phone number are set in the mono. The registration number, dates, addresses and fees stay in the text face; the mono has no ₹, so money never goes in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Headline Rule",
+        "body": "Headlines are sentence-case statements of fact: no coloured, italic or gradient words, and no eyebrow above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Rule",
+        "body": "Every fact on the home page sits in the register grammar: field name in the margin, entry to its right, rule beneath.",
+        "section": "layout"
+      },
+      {
+        "name": "The Content Height Rule",
+        "body": "No section is padded out to fill a screen. This overrides the kit's one-screen rhythm.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Leaf Rule",
+        "body": "If something needs to stand out, give it a rule, a size or the teal; never a shadow, a glow or a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep body text at 18–19px with 1.55 line height, ink on white (16:1).",
+      "**Do** put every registration fact and the WhatsApp button above the fold on a 390px phone.",
+      "**Do** keep load motion to the one seal stamp, under 1s in total, using transform and opacity only; everything else that moves answers a pointer, a key or a press.",
+      "**Do** check that ₹ renders in the text face whenever the fonts change.",
+      "**Do** keep tap targets at least 48px tall."
+    ],
+    "donts": [
+      "**Don't** pad sections out to a full screen, as the kit does by default; content sets the height.",
+      "**Don't** use shadows, gradients, glass, cards, icon tiles or stats rows.",
+      "**Don't** use tracked all-caps eyebrows, numbered markers on things that are not a sequence, arrows after every link, or meta strings joined with middle dots.",
+      "**Don't** set gold text on white, or any text on Seal Gold.",
+      "**Don't** fade or rise anything else on load or scroll; the seal stamp is the only entrance, and the kit's hero entrance stays off (no `data-enter`).",
+      "**Don't** use stock photos as the Society's work; empty photo slots stay empty.",
+      "**Don't** bring back the kit's word-highlight moment, which starts the text at 50% grey."
+    ]
+  }
+}
