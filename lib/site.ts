@@ -8,6 +8,10 @@ export const site = {
   about:
     "Neighbours in Tolichowki founded the Society in 2023 to keep its members united, help poor and needy people get an education, and solve problems in the community on social grounds.",
   funding: "Its own members and their families. The Society takes no public donations.",
+  membersNote: {
+    title: "Members only",
+    text: "contributions are accepted from members and their families by bank transfer to the Society’s account. Ask the Treasurer for details.",
+  },
   url: "https://aandawelfare.org", // TODO: replace with your real domain once bought
 
   registration: {
