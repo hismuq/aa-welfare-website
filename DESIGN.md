@@ -1,42 +1,47 @@
 ---
 name: A & A Welfare Society
-description: The Society's own register, typed for older eyes and stamped with its seal.
+description: Deep teal fading to light, two glass circles that meet, and a calm serif voice.
 colors:
-  register-white: "#FBFCFB"
-  register-tint: "#EEF4F1"
-  register-ink: "#12211F"
-  register-muted: "#4E5F5B"
-  register-rule: "#CFDBD7"
+  abyss: "#021F1E"
+  deep: "#063C39"
   society-teal: "#0B5A55"
-  society-teal-deep: "#08433F"
-  seal-gold: "#C8932E"
+  fade: "#6FA79E"
+  mist: "#E6F0ED"
+  pale: "#F4F8F7"
+  ink: "#12211F"
+  muted: "#4E5F5B"
+  on-teal: "#D3E6E1"
   foil-gold: "#E2B65C"
-  cover-muted: "#C4D8D3"
+  seal-gold: "#C8932E"
+  rim-cyan: "#7EF0E0"
+  rim-rose: "#FF9FC4"
+  rim-gold: "#F3D68E"
 typography:
   display:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(48px, 5.333vw + 27.2px, 104px)"
-    fontWeight: 650
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(48px, 4.19vw + 31.66px, 92px)"
+    fontWeight: 350
     lineHeight: 0.98
     letterSpacing: "-0.025em"
-  statement:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(28px, 1.905vw + 20.57px, 48px)"
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    fontVariation: "'opsz' 72"
   headline:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(22px, 0.952vw + 18.29px, 32px)"
-    fontWeight: 650
-    lineHeight: 1.1
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(34px, 1.714vw + 27.31px, 52px)"
+    fontWeight: 400
+    lineHeight: 1.05
     letterSpacing: "-0.02em"
+  statement:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(30px, 0.952vw + 26.29px, 40px)"
+    fontWeight: 400
+    lineHeight: 1.18
+    letterSpacing: "-0.015em"
   title:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(20px, 0.571vw + 17.77px, 26px)"
-    fontWeight: 650
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(24px, 0.381vw + 22.51px, 28px)"
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
   lead:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "clamp(19px, 0.381vw + 17.51px, 23px)"
@@ -47,11 +52,6 @@ typography:
     fontSize: "clamp(18px, 0.095vw + 17.63px, 19px)"
     fontWeight: 400
     lineHeight: 1.55
-  small:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.5
   label:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "15px"
@@ -63,9 +63,10 @@ typography:
     fontWeight: 500
     letterSpacing: "0em"
 rounded:
-  button: "2px"
-  sm: "4px"
-  md: "6px"
+  sm: "10px"
+  md: "16px"
+  lg: "24px"
+  pill: "999px"
 spacing:
   s-1: "4px"
   s-2: "8px"
@@ -79,210 +80,183 @@ spacing:
   section: "96px"
   section-phone: "64px"
 components:
-  button-primary:
-    backgroundColor: "{colors.society-teal}"
-    textColor: "{colors.register-white}"
-    rounded: "{rounded.button}"
-    height: "48px"
-    padding: "0 24px"
-  button-on-cover:
-    backgroundColor: "{colors.register-white}"
+  button-primary-on-dark:
+    backgroundColor: "{colors.pale}"
     textColor: "{colors.society-teal}"
-    rounded: "{rounded.button}"
-    height: "48px"
-    padding: "0 24px"
-  button-secondary:
-    textColor: "{colors.register-ink}"
-    height: "48px"
-    padding: "0 8px"
-  register-label:
-    textColor: "{colors.register-muted}"
-    typography: "{typography.label}"
-  register-entry:
-    textColor: "{colors.register-ink}"
-    typography: "{typography.body}"
-    padding: "12px 0"
-  record-block:
-    backgroundColor: "{colors.register-tint}"
-    padding: "8px 24px"
+    rounded: "{rounded.pill}"
+    height: "52px"
+    padding: "0 26px"
+  button-primary-on-light:
+    backgroundColor: "{colors.society-teal}"
+    textColor: "{colors.pale}"
+    rounded: "{rounded.pill}"
+    height: "52px"
+    padding: "0 26px"
+  button-glass:
+    textColor: "{colors.pale}"
+    rounded: "{rounded.pill}"
+    height: "52px"
+    padding: "0 26px"
+  button-contact:
+    backgroundColor: "{colors.foil-gold}"
+    textColor: "{colors.abyss}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 20px"
+  glass-panel:
+    rounded: "{rounded.lg}"
+    padding: "28px 30px"
+  aim-panel:
+    rounded: "{rounded.lg}"
+    padding: "28px"
 ---
+
+<!-- SEED: established with the owner before implementation (spec: docs/superpowers/specs/2026-11-30-calm-teal-redesign-design.md); re-run /impeccable document once the build lands to capture the shipped tokens and regenerate .impeccable/design.json. -->
 
 # Design System: A & A Welfare Society
 
 ## Overview
 
-**Creative North Star: "The Stamped Register"**
+**Creative North Star: "Two circles, one society"**
 
-The site is the Society's own register entry. Every fact sits under a named field in a ruled margin, the way the Registrar and NGO Darpan record it, and the entry is stamped once with the Society's real seal. A member arriving from WhatsApp reads the name, the number and the WhatsApp button in one glance; an official or a bank reads the same page as a record they can check line by line.
+The site opens in deep water: a teal that starts almost black at the top of the screen and clears to a pale mist, like light reaching down through a calm pool. Two large glass circles hang in it, overlapping the way the two A's of the logo share one crossbar. Where they overlap, the Society's gold glows. They are the two families who founded it, and the whole page is about what they hold in common.
 
-The type is chosen for the Society's oldest members. Atkinson Hyperlegible Next was drawn for low-vision readers, and it is set large with real contrast. The two identifiers someone would copy into a form or a dialler, the NGO Darpan ID and the phone number, are typed in its mono. The page is flat and white like a register leaf, ruled in the Society's teal, and it closes on a teal cloth cover with gold foil lettering, the one place where colour owns a whole region.
+The voice is a calm serif (Newsreader) set large and upright, with Atkinson Hyperlegible underneath for every word a member has to read: the body, labels and buttons. Older members still get 18–19px text with real contrast; the serif only carries headlines and the About statement. Facts sit on frosted glass panels rather than ruled ledger lines, but they stay facts: the registration panel is titled "On the record", and nothing on the page is invented.
 
-Motion is one act: the seal presses down once on first load. The margin line, the name and the entries are simply there; nothing else moves on its own. Beyond that there are only the kit's small responses to a pointer or a press: buttons step and press, nav underlines draw in, and the phone menu slides open.
+Motion is slow and optional. The circles drift like breathing, part as you scroll away from the first screen, and meet again at the contact section, where the gold brightens. Everything moves on transform and opacity, everything goes still under reduced motion or on a phone, and nothing depends on JavaScript to be readable.
 
-Imagery: there are no photographs yet, so the seal and the logo mark are the only images. The two photo slots (`public/photos/work.jpg`, `public/photos/committee.jpg`) render nothing until the Society supplies its own pictures: 4:5, daylight, real members at real work, ungraded, in a hairline frame. The share image (`public/share.jpg`, 1200 x 630) is a capture of the hero register entry itself, with its provenance embedded.
-
-Assumptions: the brand feel comes from PRODUCT.md (plain, modest, neighbourly; never a charity appeal), no reference sites were given, and the site is English only.
-
-Explored and set aside: *Street signboard* (condensed Archivo on teal and mustard enamel blocks; louder than modest, and reads like a shop), *One crossbar* (a scroll-drawn gold line taken from the logo; abstract, and needs scroll scripting), and the previous Geist build (5.4/10 on an Awwwards-style review: generic, and its one-screen sections left most screens empty).
+Reference: Polpharma Biologics (Awwwards Site of the Day, 25 November 2026), chosen by the owner. Rejected: the previous "Stamped Register" (too plain to the owner), a bound book, a poster and a line-drawn neighbourhood.
 
 **Key Characteristics:**
-- A ledger margin: field names on the left, entries on the right, a 2px margin line between them.
-- One stamp: the real seal, once, in the hero (and once on `/links`).
-- Large-print type: 18–19px body, 104px display, Atkinson throughout.
-- A flat white leaf with hairline rules: no shadows, no cards.
-- One committed colour field: the teal cover that closes the page.
+- A deep-to-light teal fade on the first screen and at the close.
+- Two overlapping glass circles with a gold lens: the one signature shape.
+- Newsreader, upright and large, for headlines; Atkinson for reading.
+- Frosted glass panels for facts; soft teal shadows; pill buttons.
+- Fine static grain on teal grounds; slow, pausable motion.
 
 ## Colors
 
-A white register leaf ruled in the Society's teal, with gold kept for the seal and the cover's foil.
+A teal world from abyss to mist, with gold kept for light and for the seal.
 
 ### Primary
-- **Society Teal**: the logo's teal. The margin line on the leaf, links, the primary button, focus rings, the `/links` icons, and the ground of the closing cover. 7.8:1 on Register White.
-- **Society Teal Deep**: the cover's surface token, a step darker than the cover ground, held for a raised region on the cover. Nothing in the current build paints it, and button hover is not this token.
+- **Society Teal** (the logo's teal): links, focus rings and the primary button on light grounds, and the middle of every fade.
+- **Abyss**: the top of the first screen, the bottom of the contact section, the browser theme colour, and the backing of the glass pill and the phone action bar.
+- **Deep**: the ground of dark sections (What we do, the contact section).
 
 ### Secondary
-- **Seal Gold**: the logo's gold, only inside the seal and the mark. Never text: 2.7:1 on white.
-- **Foil Gold**: the gold of the white logo. On the cover only: the display line, the cover's margin line, and the selection colour there (4.2:1 on teal, large text only). On the leaf it appears only mixed half into white as the text-selection highlight.
+- **Foil Gold**: the Contact pill, the glow where the circles overlap, and text selection. Never body text on a light ground.
+- **Seal Gold**: only inside the seal and the logo mark.
+
+### Tertiary
+- **Rim Cyan, Rim Rose, Rim Gold**: the iridescent edge of the glass circles, and nothing else. Rim Gold also warms the overlap glow.
 
 ### Neutral
-- **Register White**: the page ground, about three quarters of the page; also the text and button fill on the cover.
-- **Register Tint**: the membership record block and the members' note on `/links`.
-- **Register Ink**: all running text and headings (16:1). A full-ink 1px rule tops each aim and underlines each signatory name.
-- **Register Muted**: margin field names, section notes and the legal line.
-- **Register Rule**: the 1px hairlines between entries and between sections. On the cover the hairlines are white at 24%.
-- **Cover Muted**: field names and the legal line on the teal cover.
+- **Pale**: the light page ground.
+- **Mist**: where the hero fade ends, tinted section grounds and the members' note.
+- **Fade**: the one stop between Society Teal and Mist in the hero fade.
+- **Ink**: all text on light grounds.
+- **Muted**: field names, notes and roles on light grounds.
+- **On-Teal**: secondary text on dark grounds.
 
 ### Named Rules
-**The Gold Is Ink Rule.** Seal Gold lives inside the seal and the mark, and Foil Gold lives only on the teal cover. Neither is ever text on white.
+**The Light Is Gold Rule.** Gold is light, not paint: it glows in the overlap, fills the one Contact pill, and stays inside the seal. It never sets running text on a light ground.
 
-**The One Field Rule.** The teal cover is the only region that colour owns. Everywhere else, teal is a line, a link or a button.
+**The Rim Only Rule.** The three rim colours exist only on the circles' edges. If a rim colour appears anywhere else, it is a bug.
+
+**The Dark Behind Words Rule.** White or On-Teal text sits only where the fade is still dark (the top 64% of the first screen), or on its own dark backing. Measure against the pixels actually behind the text.
 
 ## Typography
 
-**Display Font:** Atkinson Hyperlegible Next (with system-ui, sans-serif), loaded through `next/font`
-**Body Font:** Atkinson Hyperlegible Next (the same family, weights 400 to 650)
+**Display Font:** Newsreader (with Georgia, serif), loaded through `next/font` with its optical-size axis
+**Body Font:** Atkinson Hyperlegible Next (with system-ui, sans-serif)
 **Label/Mono Font:** Atkinson Hyperlegible Mono (with ui-monospace), for copyable identifiers only
 
-**Character:** One family drawn so that no letter can be mistaken for another (Braille Institute, for low-vision readers), used large. The mono is the typed register: it carries only what a reader would copy into a form or a dialler.
+**Character:** A literary serif for what the Society says, and a typeface drawn for low-vision readers for everything a member must read or tap. The serif is the voice; Atkinson is the help.
 
 ### Hierarchy
-- **Display** (650, 48px at 390 to 104px at 1440, line height 0.98, -0.025em): the Society's name in the hero, and the foil line on the cover. Nothing else.
-- **Statement** (500, 28px to 48px, 1.2, at most 32ch): the About statement, alone in its section.
-- **Headline** (650, 22px to 32px, 1.1): section side heads in the margin column, and the `/links` and 404 page titles.
-- **Title** (650, 20px to 26px, 1.2): the three aims. Signatory names use the same size at 600 with -0.01em.
-- **Lead** (400, 19px to 23px, 1.45): the memorandum clauses under "How funds are used".
-- **Body** (400, 18px to 19px, 1.55): register entries and running text.
-- **Small** (400, 16px, 1.5): desktop nav links from 1280px and the members' note on `/links`.
-- **Label** (500, 15px, 1.35, sentence case): margin field names, section notes, signatory roles and the legal line.
-- **Identifier** (Mono 500, 0.95em of its context, no tracking): the NGO Darpan ID and the phone number.
-
-Sizes run in straight lines from 390px to 1440px wide.
+- **Display:** the first screen's headline, "Serving our neighbourhood, together.", and "Talk to the Society". Nothing else.
+- **Headline:** section headings (What we do, Committee, Membership, How funds are used).
+- **Statement:** the About statement, alone beside the record panel.
+- **Title:** panel titles ("On the record"), the three aims and the committee names.
+- **Lead:** the first screen's intro line and the memorandum clauses.
+- **Body:** register entries and running text.
+- **Label:** field names, notes, roles and the legal line, in sentence case.
+- **Identifier:** the NGO Darpan ID and the phone number.
 
 ### Named Rules
-**The Copyable Identifier Rule.** Only the NGO Darpan ID and the phone number are set in the mono. The registration number, dates, addresses and fees stay in the text face; the mono has no ₹, so money never goes in it.
+**The Upright Voice Rule.** Headlines are upright. No italic words, no coloured or gradient words, no eyebrow above them.
 
-**The Plain Headline Rule.** Headlines are sentence-case statements of fact: no coloured, italic or gradient words, and no eyebrow above them.
+**The Weight Floor Rule.** Newsreader runs at 350 only at 48px and above; anything smaller is 400 or heavier, so thin hairlines never reach older eyes at small sizes.
+
+**The Copyable Identifier Rule.** Only the NGO Darpan ID and the phone number are set in the mono. Money never goes in it (it has no ₹).
 
 ## Layout
 
-The kit's `.wrap` container (1280px max, with 80px side margins from 1024px, 48px from 640px and 24px on phones) holds a 12-column grid (24px gutters, 12px on phones). From 1024px the register splits it 3 / 9: field names and section heads in columns 1–3, entries in columns 4–12, and the 2px margin line drawn on the boundary between them. Below 1024px the margin line sits in the left side margin, half a gutter in from the edge, and each field name stacks above its entry.
+The kit's `.wrap` container (1280px max; 80px side margins from 1024px, 48px from 640px, 24px on phones) and its 12-column grid hold every section.
 
-Sections are as tall as their content, never a forced screen. Section padding is 96px on desktop and 64px below 640px, with a hairline between sections; the About section alone gets 1.5 times that padding, so its one statement stands in open space. Inside an entry there is 4px between field name and value and 12px above and below, with a hairline beneath. Each section has its own shape: a name-and-entries hero, one large statement, three aims side by side (from 768px), a signatory list (2 columns from 640px, 3 from 1280px), a tinted record, a list of clauses, and a teal cover.
+- **First screen:** the full viewport, capped at 900px, with the copy centred. On a 390px phone the headline, the intro line and both buttons must end above 64% of the screen's height.
+- **About and the record:** the statement on the left (about seven columns) and the "On the record" panel on the right (about five), stacking statement-first below 1024px.
+- **What we do:** three aim panels side by side from 768px, stacked below that.
+- **Committee:** two columns from 640px, three from 1024px.
+- **Membership:** one glass panel, about eight columns wide.
+- **Contact:** a full-bleed deep-to-abyss ground with the circles behind it.
 
-Hero at 1440 (columns 1–3 | 4–9 | 10–12):
-```
- (mark) A & A Welfare Society      Work  Committee  Membership  Contact   [Send a WhatsApp message]
- ────────────────────────────────────────────────────────────────────────────────────────────────────
- Name          ┃ A & A Welfare Society                       (display, 104px)
-               ┃ ──────────────────────────────────────────────────
- Registration  ┃ 316 of 2023, 19 September 2023                 .-~~~~~~~-.
- Act           ┃ Telangana Societies Registration Act, 2001    /   SEAL    \
- NGO Darpan ID ┃ TS/2023/0373333                (mono)        |  -8°,     |
- Works on      ┃ Education, elder care and community welfare   \ multiply /
- Funded by     ┃ Its members and their families                 '-.......-'
-               ┃ [Send a WhatsApp message]   Check on NGO Darpan
-```
-
-Hero at 390:
-```
- (mark) A & A Welfare Society  [menu]
- ┃ A & A Welfare            .-~~~-.
- ┃ Society    (48px)       ( SEAL  )  120px, top right
- ┃                          '-...-'
- ┃ Registration
- ┃ 316 of 2023, 19 September 2023
- ┃ Act / NGO Darpan ID / Works on / Funded by
- ┃ [Send a WhatsApp message]
- ┃ Check on NGO Darpan
- [Send a WhatsApp message]   (fixed action bar)
-```
-
-The "Name" field label appears beside the h1 from 1024px only; on phones the name stands without it.
-
-The cover at 1440 (full-bleed teal field, foil margin line):
-```
- ████████████████████████████████████████████████████████████████████████████████
- ██            ┃ Talk to the Society                 (foil gold, display)      ██
- ██ WhatsApp   ┃ [Send a WhatsApp message]                                     ██
- ██ Call       ┃ +91 70323 70071   (mono)                                      ██
- ██ Email      ┃ aandawelfaresociety@gmail.com                                 ██
- ██ Office     ┃ Tolichowki ... Get directions                                 ██
- ██            ┃ Registered as ..., No. 316 of 2023 ...        © 2026 ... Links ██
- ████████████████████████████████████████████████████████████████████████████████
-```
-
-`/links` and the 404 are a single 440px column on a white leaf, with the same 2px teal margin line half a gutter to its left. `/links` carries the 104px seal at the top right of its head, a 56px call button, and ruled 60px link rows.
-
-### Named Rules
-**The Margin Rule.** Every fact on the home page sits in the register grammar: field name in the margin, entry to its right, rule beneath.
-
-**The Content Height Rule.** No section is padded out to fill a screen. This overrides the kit's one-screen rhythm.
+Sections are as tall as their content. Section padding is 96px (64px below 640px).
 
 ## Elevation & Depth
 
-Flat, with no shadows anywhere. Depth comes from rules (the hairlines between entries, the full-ink rules over aims and signatories, and the 2px margin line) and from the seal, which is multiplied onto the page like ink.
+Depth comes from light and glass, not from grey shadows. Glass panels on light grounds are frosted pale (62% opacity) with a 1px near-white rim and one soft teal shadow (`0 24px 60px -24px`, Deep at 35%). Aim panels on deep grounds are a faint white gradient (12% to 3%) with a 16% white rim and no shadow. The circles carry their own inner light and the gold lens glow. A fine static grain (about 7% opacity, overlay) sits on every teal ground, under the text.
 
-**The Flat Leaf Rule.** If something needs to stand out, give it a rule, a size or the teal; never a shadow, a glow or a card.
+### Named Rules
+**The Three Blurs Rule.** `backdrop-filter` is used on exactly three things: the scrolled header, the "On the record" panel and the first screen's glass pill. Never on a full-screen layer, and never over moving content on a phone.
+
+**The Teal Shadow Rule.** Shadows are tinted with Deep, soft and low. Never grey, never stacked.
 
 ## Shapes
 
-Rectangles and one circle. Buttons are near-square (2px corners), photo frames have 2px corners and a 1px Register Rule outline, and the tinted record block has square corners. There are no cards or pills. The 4px and 6px radii are the kit's sharp-mode defaults: 4px rounds the nav links, and the register itself uses neither. The seal is the only round form, and it is never cropped. Rules are 1px; the margin line is 2px.
+Circles and soft rectangles. Buttons and nav items are pills (999px). Glass and aim panels have 24px corners, and smaller tiles have 16px or 10px. The two glass circles are the only large round forms; the seal is the only small one and is never cropped. Rules are 1px.
 
 ## Components
 
 ### Buttons
-- **Shape:** near-square corners (2px), 48px tall, weight 500 at body size, 24px side padding. The `/links` call button is 56px tall.
-- **Primary:** Society Teal fill, Register White text.
-- **Hover / Focus / Press:** from the kit's motion layer, hover mixes the fill 84% toward the ground (a lighter teal on the leaf), easing in over 150ms and out over 120ms; with a fine pointer the button rises 1px. A press drops it 1px and shrinks it to 0.985 over 90ms. Under reduced motion only the colour changes. Focus is a 2px outline in the ground's action colour, offset 3px: Society Teal on the leaf, Register White on the cover.
-- **On the cover:** inverted, a Register White fill with Society Teal text.
-- **Secondary:** a text link at button height, underlined 4px below the baseline in ink at 20%; the underline darkens to the text colour on hover, and the link does not rise.
+- **Shape:** pill (999px), 52px tall in the first screen and 48px elsewhere, Atkinson 500 at body size. The kit's trailing chevron is switched off.
+- **Primary on dark:** a pale pill with Society Teal text.
+- **Primary on light:** a Society Teal pill with pale text.
+- **Glass:** pale text on Abyss at 72% with a 40% white rim and a light blur. It reads at 4.5:1 or better whatever is behind it.
+- **Contact:** a Foil Gold pill with Abyss text, only in the header.
+- **Hover / Focus:** the kit's motion layer (150ms in, 120ms out; a 1px rise with a fine pointer; a press drops 1px). Focus is a 2px outline offset 3px, in the ground's action colour: pale on dark, teal on light.
+
+### Glass panels
+- **Corner Style:** 24px.
+- **Background:** frosted pale on light grounds; a faint white gradient on deep grounds.
+- **Content:** a Newsreader title, then register rows (field name in Muted label type, entry in body type, 1px rules between).
+- **The record panel** carries the real seal on its top corner, tilted −8°.
 
 ### Navigation
-A white bar: the 28px mark and name on the left, four section anchors (Work, Committee, Membership, Contact) at 15px weight 500 (16px from 1280px) with a 2px underline that draws in from the left on hover and focus, and the primary button on the right. No dropdowns. Below 1024px the kit's menu toggle opens the anchors; below 640px a fixed action bar keeps "Send a WhatsApp message" within reach and the bar's own button is hidden.
+- **At rest:** transparent over the first screen. The white logo mark and the full name "A & A Welfare Society" (wrapping on two lines at 320px, never shortened), nav pills on a translucent abyss, and the gold Contact pill on the right.
+- **Scrolled:** a frosted abyss bar (78%) that fades in over the first 120px of scroll.
+- **Phone:** the kit's round menu button opens the sheet, and the fixed action bar keeps "Send a WhatsApp message" in reach until the contact section.
 
-### Register entry (signature)
-A description-list row: the field name (Label, Register Muted) and the entry (Body, Register Ink, line height 1.45), with a Register Rule hairline beneath and one above the first row. From 1024px, in the hero and on the cover, the field name takes columns 1–3 and the entry columns 4–9. In the membership record the row splits 1 : 1.5 at every width, on Register Tint, with tabular figures and no rule under the last row.
-
-### Seal stamp (signature)
-The real seal (`/seal.svg`, Society Teal with Seal Gold, lettering outlined to paths), rotated -8° with `mix-blend-mode: multiply`. Below 1024px it sits at the top right of the hero at 120px to 168px (clamped) and the name leaves room for it; from 1024px it stands in columns 10–12 beside the entries at 240px to 300px (clamp, 21vw). On first load it presses down once: 520ms, `cubic-bezier(.5, 0, .2, 1)`, starting 350ms in, from no opacity at 1.18 scale to full opacity at 0.97 (55%) and then 1. Under reduced motion it is shown at rest. It never repeats and never runs on scroll. On `/links` the same stamp runs at 104px, 200ms in.
-
-### Cover
-A full-bleed Society Teal field closing the page, with its own Foil Gold margin line: a Foil Gold display line, Register White entries in the same margin grammar (field names in Cover Muted, hairlines at 24% white), the inverted primary button, underlined links (1px at half strength, 2px and full strength on hover) and the legal line.
+### Glass circles (signature)
+Two overlapping circles in one inline SVG: clear centres, light rims, a thin iridescent arc on the inner edges and a blurred gold lens where they overlap.
+- **Drift:** they drift over 18–22s, using the kit's loop with its pause button. The drift runs only with JavaScript, at 640px and wider, and without reduced motion.
+- **Scroll:** they part as the first screen scrolls away, and a second pair meets at the contact section. Both use scroll-driven CSS; without support, the circles simply rest overlapped.
+- **Pointer light:** with a fine pointer, a soft glint follows the cursor along the rims.
+- **Opening:** once on load, the circles slide in and the headline rises, all within 1s.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep body text at 18–19px with 1.55 line height, ink on white (16:1).
-- **Do** put every registration fact and the WhatsApp button above the fold on a 390px phone.
-- **Do** keep load motion to the one seal stamp, under 1s in total, using transform and opacity only; everything else that moves answers a pointer, a key or a press.
-- **Do** check that ₹ renders in the text face whenever the fonts change.
+- **Do** keep body text at 18–19px with 1.55 line height.
+- **Do** keep one tap to WhatsApp on the first screen at every width.
+- **Do** keep every registration fact on the home page, in the "On the record" panel straight after the first screen.
+- **Do** move only transform and opacity, finish the opening within 1s, and make everything still under reduced motion.
 - **Do** keep tap targets at least 48px tall.
 
 ### Don't:
-- **Don't** pad sections out to a full screen, as the kit does by default; content sets the height.
-- **Don't** use shadows, gradients, glass, cards, icon tiles or stats rows.
-- **Don't** use tracked all-caps eyebrows, numbered markers on things that are not a sequence, arrows after every link, or meta strings joined with middle dots.
-- **Don't** set gold text on white, or any text on Seal Gold.
-- **Don't** fade or rise anything else on load or scroll; the seal stamp is the only entrance, and the kit's hero entrance stays off (no `data-enter`).
-- **Don't** use stock photos as the Society's work; empty photo slots stay empty.
-- **Don't** bring back the kit's word-highlight moment, which starts the text at 50% grey.
+- **Don't** put italic words or gradient text in headlines.
+- **Don't** use rim colours or gold anywhere outside the rules above.
+- **Don't** blur large areas or animate the grain.
+- **Don't** add photographs that are not the Society's own; empty photo slots stay empty.
+- **Don't** add numbered markers to things that are not a sequence, tracked all-caps eyebrows, or arrows after every link.
+- **Don't** shorten the Society's name anywhere.
