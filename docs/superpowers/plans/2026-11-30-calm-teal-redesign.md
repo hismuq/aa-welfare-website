@@ -13,6 +13,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-30-calm-teal-redesign-design.md`
 
+**Superseded in part:** after Task 5 the owner removed the Committee and Membership sections, the office address and the phone number. Skip any step below that builds or checks them; `/links` leads with the WhatsApp button.
+
 ## Global Constraints
 
 - **No new dependency.** `motion@^14.14.0` in `package.json` and `package-lock.json` is the owner's uncommitted change. Never stage those two files.
