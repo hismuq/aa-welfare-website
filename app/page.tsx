@@ -42,7 +42,7 @@ export default function Home() {
               <p className="statement">{site.about}</p>
               <div className="about__record">
                 <RecordPanel id="record" title="On the record" seal>
-                  <RegisterRow label="Registration">{r.number}, {r.date}</RegisterRow>
+                  <RegisterRow label="Registration"><span className="sheet__number">{r.number}</span>{r.date}</RegisterRow>
                   <RegisterRow label="Act">{r.act}</RegisterRow>
                   <RegisterRow label="NGO Darpan ID"><span className="id">{r.darpanId}</span></RegisterRow>
                   <RegisterRow label="Works on">{site.tagline}</RegisterRow>
@@ -56,7 +56,7 @@ export default function Home() {
           <RegisterSection id="work" title="What we do" note="Each aim comes from the Society’s registered memorandum." ground="deep">
             <ul className="aims">
               {focusAreas.map((f) => (
-                <li className="aim" key={f.title}><span className="aim__orb" aria-hidden="true" /><h3>{f.title}</h3><p>{f.text}</p></li>
+                <li className="aim" key={f.title}><h3>{f.title}</h3><p>{f.text}</p></li>
               ))}
             </ul>
             {workPhoto && (
@@ -64,7 +64,7 @@ export default function Home() {
             )}
           </RegisterSection>
 
-          <RegisterSection id="committee" title="Committee" note={`The governing body as filed with NGO Darpan in ${committeeFiled}.`}>
+          <RegisterSection id="committee" title="Committee" note={`The governing body as filed with NGO Darpan in ${committeeFiled}.`} className="reg--imprint">
             <ul className="signatories">
               {committee.map((p) => (
                 <li key={p.name}><span className="signatories__name">{p.name}</span><span className="signatories__role">{p.role}</span></li>
@@ -76,15 +76,15 @@ export default function Home() {
           </RegisterSection>
 
           <RegisterSection id="membership" title="Membership" ground="mist">
-            <RecordPanel title="Joining the Society">
+            <dl className="entries terms">
               <RegisterRow label="Who can join">{m.eligibility}</RegisterRow>
               <RegisterRow label="Category">{m.category}</RegisterRow>
               <RegisterRow label="Admission fee">{m.admissionFee}</RegisterRow>
               <RegisterRow label="Subscription">{m.subscription}</RegisterRow>
-            </RecordPanel>
+            </dl>
           </RegisterSection>
 
-          <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society’s memorandum.">
+          <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society’s memorandum." className="reg--clauses">
             <ul className="clauses">
               {principles.map((p) => (<li key={p}>{p}</li>))}
             </ul>

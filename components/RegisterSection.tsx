@@ -1,9 +1,10 @@
 type Ground = "light" | "mist" | "deep";
-type Props = { id: string; title: string; note?: string; ground?: Ground; children: React.ReactNode };
+type Props = { id: string; title: string; note?: string; ground?: Ground; className?: string; children: React.ReactNode };
 
-export function RegisterSection({ id, title, note, ground = "light", children }: Props) {
+export function RegisterSection({ id, title, note, ground = "light", className, children }: Props) {
+  const classes = ["reg", `reg--${ground}`, ground === "deep" ? "ground-inverse" : "", className ?? ""].filter(Boolean).join(" ");
   return (
-    <section className={`reg reg--${ground}${ground === "deep" ? " ground-inverse" : ""}`} id={id} aria-labelledby={`${id}-h`}>
+    <section className={classes} id={id} aria-labelledby={`${id}-h`}>
       <div className="wrap">
         <div className="reg__head">
           <h2 id={`${id}-h`}>{title}</h2>
