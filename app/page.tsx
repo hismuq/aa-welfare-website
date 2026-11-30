@@ -1,12 +1,12 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
 import { RegisterRow } from "@/components/RegisterRow";
 import { RegisterSection } from "@/components/RegisterSection";
 import { committee, committeeFiled, focusAreas, principles, site } from "@/lib/site";
 import { photo } from "@/lib/photos";
 
 export default function Home() {
-  const r = site.registration;
   const c = site.contact;
   const m = site.membership;
   const workPhoto = photo("work");
@@ -32,28 +32,8 @@ export default function Home() {
     <>
       <Header />
       <main id="top">
+        <Hero />
         <div className="leaf">
-          <section className="reg reg--hero" aria-labelledby="hero-h">
-            <div className="wrap">
-              <p className="reg__field">Name</p>
-              <h1 id="hero-h" className="reg__name">{site.name}</h1>
-              <div className="ledger">
-                <dl className="entries entries--margin">
-                  <RegisterRow label="Registration">{r.number}, {r.date}</RegisterRow>
-                  <RegisterRow label="Act">{r.act}</RegisterRow>
-                  <RegisterRow label="NGO Darpan ID"><span className="id">{r.darpanId}</span></RegisterRow>
-                  <RegisterRow label="Works on">{site.tagline}</RegisterRow>
-                  <RegisterRow label="Funded by">{site.funding}</RegisterRow>
-                </dl>
-              </div>
-              <img className="seal" src="/seal.svg" alt={`Seal of ${site.name}`} width={300} height={300} />
-              <div className="btn-row">
-                <a className="btn btn--primary" href={c.whatsappHref}>{site.mainAction}</a>
-                <a className="btn btn--secondary" href={site.darpanHref} target="_blank" rel="noopener noreferrer">Check on NGO Darpan</a>
-              </div>
-            </div>
-          </section>
-
           <RegisterSection id="about" title="About us">
             <p className="statement">{site.about}</p>
           </RegisterSection>

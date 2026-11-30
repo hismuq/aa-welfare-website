@@ -1,1 +1,54 @@
-.orbs { pointer-events: none; }
+.orbs { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.orb, .orb__drift { transform-box: view-box; transform-origin: 50% 50%; }
+
+:root main > .hero {
+  height: auto; min-height: min(100svh, 900px);
+  display: grid; align-items: start;
+  padding: calc(var(--nav) + clamp(40px, 5vw, 84px)) 0 calc(var(--s-9) + var(--bar, 0px));
+  background: linear-gradient(180deg, var(--abyss) 0%, var(--deep) 34%, var(--teal) 64%, var(--fade) 84%, var(--mist) 100%);
+  color: var(--p-inv-ink); overflow: clip;
+}
+:root .hero > .wrap.hero__copy { height: auto; display: grid; justify-items: center; row-gap: 0; text-align: center; }
+.hero h1 { max-width: 13ch; font-size: var(--t-display); font-weight: 350; line-height: .98; letter-spacing: var(--display-tracking-xl); }
+.hero__lead { max-width: 44ch; margin-top: var(--s-5); font-size: var(--t-body); line-height: 1.55; color: var(--on-teal); text-wrap: pretty; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-6); }
+.hero .btn { --btn-h: 52px; padding-inline: 26px; }
+:root .btn.btn--glass {
+  background: color-mix(in oklab, var(--abyss) 72%, transparent); color: var(--p-inv-ink);
+  border-color: color-mix(in oklab, var(--p-inv-ink) 40%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+:root .btn.btn--glass:hover { background: color-mix(in oklab, var(--abyss) 86%, transparent); }
+:root[data-buttons="pill"] .btn--primary::after { content: none; }
+
+.hero__cue {
+  position: absolute; left: 50%; bottom: calc(var(--s-6) + var(--bar, 0px)); z-index: 1; translate: -50% 0;
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  color: var(--p-ink); background: color-mix(in oklab, var(--pale) 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--p-ink) 22%, transparent);
+}
+.hero__cue svg { rotate: 90deg; }
+.hero__cue:focus-visible { outline-color: var(--teal); }
+
+@media (max-width: 639px) {
+  :root main > .hero { padding-top: calc(var(--nav) + var(--s-7)); }
+  .hero__actions { flex-direction: column; align-self: stretch; width: 100%; }
+  .hero__actions .btn { width: 100%; }
+}
+
+.hero:has(> .loop-pause) .orb--a .orb__drift { animation: orb-drift-a 18s ease-in-out infinite alternate; }
+.hero:has(> .loop-pause) .orb--b .orb__drift { animation: orb-drift-b 22s ease-in-out infinite alternate; }
+@keyframes orb-drift-a { to { transform: translate(-14px, 10px) scale(1.015); } }
+@keyframes orb-drift-b { to { transform: translate(16px, -12px) scale(.99); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .orb { animation: 1000ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hero .orb--a { animation-name: orb-in-a; }
+  .hero .orb--b { animation-name: orb-in-b; }
+  .hero__copy > * { animation: hero-rise 700ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hero__copy > :nth-child(2) { animation-delay: 120ms; }
+  .hero__copy > :nth-child(3) { animation-delay: 220ms; }
+}
+@keyframes orb-in-a { from { opacity: 0; transform: translateY(-120px); } }
+@keyframes orb-in-b { from { opacity: 0; transform: translateY(120px); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }

@@ -47,11 +47,12 @@ const tokens = `:root {
   --display-weight: 350;
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.025em;
-  --t-display: clamp(48px, 5.333vw + 27.2px, 104px);
-  --t-statement: clamp(28px, 1.905vw + 20.57px, 48px);
+  --t-display: clamp(48px, 4.19vw + 31.66px, 92px);
+  --t-statement: clamp(30px, 0.952vw + 26.29px, 40px);
   --t-h1: var(--t-display);
-  --t-h2: clamp(22px, 0.952vw + 18.29px, 32px);
-  --t-h3: clamp(20px, 0.571vw + 17.77px, 26px);
+  --t-h2: clamp(34px, 1.714vw + 27.31px, 52px);
+  --t-h3: clamp(24px, 0.381vw + 22.51px, 28px);
+  --btn-h: 48px;
   --t-lead: clamp(19px, 0.381vw + 17.51px, 23px);
   --t-body: clamp(18px, 0.095vw + 17.63px, 19px);
   --t-small: 16px;
