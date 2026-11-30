@@ -4,6 +4,9 @@ export const site = {
   name: "A & A Welfare Society",
   registeredName: "A AND A WELFARE SOCIETY",
   mainAction: "Send a WhatsApp message",
+  motto: "Serving our neighbourhood, together.",
+  intro:
+    "A & A Welfare Society is a registered society of families in Tolichowki, Hyderabad, working on education, elder care and community welfare.",
   tagline: "Education, elder care and community welfare in Tolichowki, Hyderabad.",
   about:
     "Neighbours in Tolichowki founded the Society in 2023 to keep its members united, help poor and needy people get an education, and solve problems in the community on social grounds.",
@@ -91,8 +94,8 @@ export const principles: string[] = [
 ];
 
 export const nav = [
+  { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#committee", label: "Committee" },
   { href: "#membership", label: "Membership" },
-  { href: "#contact", label: "Contact" },
 ];
