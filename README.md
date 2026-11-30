@@ -9,7 +9,7 @@ Built with Next.js (App Router) and TypeScript, exported as a static site, so it
 
 | Path | What it is |
 |---|---|
-| `/` | Home: registration, about, work, committee, membership, how funds are used, contact |
+| `/` | Home: registration, about, work, how funds are used, contact |
 | `/links/` | Phone-friendly link page for WhatsApp, Instagram or visiting cards |
 
 ## Run it on your computer
@@ -49,28 +49,27 @@ scripts fail to load. GitHub Pages cannot send custom security headers (HSTS, fr
 
 ## Updating content
 
-Almost everything (address, phone, registration, the About text, how the Society is funded, committee,
-membership fees, focus areas) lives in **`lib/site.ts`**. Edit that file, rebuild, and re-upload.
+Almost everything (registration, the WhatsApp link and email, the About text, how the Society is funded,
+focus areas) lives in **`lib/site.ts`**. Edit that file, rebuild, and re-upload.
+
+The site deliberately shows no committee, membership details, office address or phone number.
 
 Before going live:
 
-1. Update the `committee` list and `committeeFiled` (the month it was filed) in `lib/site.ts` once the
-   change in office bearers has been approved and filed with the Registrar.
-2. Set `site.url` to the real domain.
-3. "Send a WhatsApp message" is the site's main button (header, hero, footer and the phone bar, all
-   using `site.contact.whatsappHref` and `site.mainAction`). If the number is not on WhatsApp, change
-   those two values in `lib/site.ts` and the link in `app/links/page.tsx`.
-4. `public/share.jpg` (the picture shown when the link is shared) is a screenshot of the home page's
+1. Set `site.url` to the real domain.
+2. "Send a WhatsApp message" is the site's main button (hero, footer, the phone bar and the top of
+   `/links/`, all using `site.contact.whatsappHref` and `site.mainAction`). If the number is not on
+   WhatsApp, change those two values in `lib/site.ts`.
+3. `public/share.jpg` (the picture shown when the link is shared) is a screenshot of the home page's
    first screen; it only works once `site.url` is the real domain.
 
 ## Photos
 
-The home page has two photo slots. Drop the Society's own photographs into `public/photos/` and rebuild:
+The home page has one photo slot. Drop the Society's own photograph into `public/photos/` and rebuild:
 
 | File | Where it shows |
 |---|---|
 | `public/photos/work.jpg` | under "What we do" (4:5; other shapes are cropped to fit) |
-| `public/photos/committee.jpg` | under the committee list (4:5; other shapes are cropped to fit) |
 
 A slot with no file simply does not render.
 

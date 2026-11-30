@@ -1,4 +1,4 @@
-type Ground = "light" | "mist" | "deep";
+type Ground = "light" | "deep";
 type Props = { id: string; title: string; note?: string; ground?: Ground; className?: string; children: React.ReactNode };
 
 export function RegisterSection({ id, title, note, ground = "light", className, children }: Props) {

@@ -23,7 +23,6 @@ export function Hero() {
         </div>
         <p className="hero__dateline">
           <span>Registered No. {site.registration.number}</span>
-          <span>{site.contact.area}, {site.contact.locality}</span>
         </p>
       </div>
       <PointerLight />

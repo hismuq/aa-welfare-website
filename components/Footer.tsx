@@ -13,14 +13,7 @@ export function Footer() {
         <div className="contact__grid">
           <dl className="entries contact__reach">
             <RegisterRow label="WhatsApp"><a className="btn btn--primary" href={c.whatsappHref}>{site.mainAction}</a></RegisterRow>
-            <RegisterRow label="Call"><a className="id contact__phone" href={c.phoneHref}>{c.phone}</a></RegisterRow>
             <RegisterRow label="Email"><a href={`mailto:${c.email}`}>{c.email}</a></RegisterRow>
-          </dl>
-          <dl className="entries contact__office">
-            <RegisterRow label="Office">
-              <address><strong>{c.area}</strong> {c.directions}</address>
-              <a href={c.mapsHref} target="_blank" rel="noopener noreferrer">Get directions</a>
-            </RegisterRow>
           </dl>
         </div>
         <div className="contact__legal">

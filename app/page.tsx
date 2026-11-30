@@ -4,30 +4,19 @@ import { Hero } from "@/components/Hero";
 import { RegisterRow } from "@/components/RegisterRow";
 import { RegisterSection } from "@/components/RegisterSection";
 import { RecordPanel } from "@/components/RecordPanel";
-import { committee, committeeFiled, focusAreas, principles, site } from "@/lib/site";
+import { focusAreas, principles, site } from "@/lib/site";
 import { photo } from "@/lib/photos";
 
 export default function Home() {
   const r = site.registration;
   const c = site.contact;
-  const m = site.membership;
   const workPhoto = photo("work");
-  const committeePhoto = photo("committee");
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NGO",
     name: site.name,
     email: c.email,
-    telephone: c.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: c.addressLines.slice(0, 3).join(", "),
-      addressLocality: c.locality,
-      postalCode: c.postalCode,
-      addressRegion: c.region,
-      addressCountry: c.country,
-    },
   };
 
   return (
@@ -62,26 +51,6 @@ export default function Home() {
             {workPhoto && (
               <figure className="reg__photo"><img src={workPhoto.src} alt={workPhoto.alt} loading="lazy" /></figure>
             )}
-          </RegisterSection>
-
-          <RegisterSection id="committee" title="Committee" note={`The governing body as filed with NGO Darpan in ${committeeFiled}.`} className="reg--imprint">
-            <ul className="signatories">
-              {committee.map((p) => (
-                <li key={p.name}><span className="signatories__name">{p.name}</span><span className="signatories__role">{p.role}</span></li>
-              ))}
-            </ul>
-            {committeePhoto && (
-              <figure className="reg__photo"><img src={committeePhoto.src} alt={committeePhoto.alt} loading="lazy" /></figure>
-            )}
-          </RegisterSection>
-
-          <RegisterSection id="membership" title="Membership" ground="mist">
-            <dl className="entries terms">
-              <RegisterRow label="Who can join">{m.eligibility}</RegisterRow>
-              <RegisterRow label="Category">{m.category}</RegisterRow>
-              <RegisterRow label="Admission fee">{m.admissionFee}</RegisterRow>
-              <RegisterRow label="Subscription">{m.subscription}</RegisterRow>
-            </dl>
           </RegisterSection>
 
           <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society’s memorandum." className="reg--clauses">

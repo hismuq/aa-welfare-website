@@ -8,9 +8,7 @@ export default function Links() {
   const c = site.contact;
   const r = site.registration;
   const rows: { href: string; icon: IconName; label: React.ReactNode; external?: boolean }[] = [
-    { href: c.whatsappHref, icon: "chat", label: "Message on WhatsApp", external: true },
     { href: `mailto:${c.email}`, icon: "mail", label: "Email the Society" },
-    { href: c.mapsHref, icon: "pin", label: "Office location", external: true },
     { href: site.darpanHref, icon: "shield", label: <>NGO Darpan <span className="id">{r.darpanId}</span></>, external: true },
     { href: "/", icon: "home", label: "Visit our website" },
   ];
@@ -22,7 +20,7 @@ export default function Links() {
           <p>{site.tagline}</p>
           <img className="links-seal" src="/seal.svg" alt={`Seal of ${site.name}`} width={104} height={104} />
         </div>
-        <a className="btn btn--primary links-call" href={c.phoneHref}><Icon name="phone" />Call <span className="id">{c.phone}</span></a>
+        <a className="btn btn--primary" href={c.whatsappHref}><Icon name="chat" />{site.mainAction}</a>
         <ul className="links-list">
           {rows.map((row) => (
             <li key={row.href}>

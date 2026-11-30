@@ -186,32 +186,30 @@ A teal world from abyss to mist, with gold kept for light and for the seal.
 ### Hierarchy
 - **Poster:** the first screen's headline, "Serving our neighbourhood, together.", and "Talk to the Society". Nothing else. The headline's last word is split off in the component and set as its own right-aligned line, so a volunteer can still edit the motto in one place.
 - **Display:** kept as a token; nothing uses it today.
-- **Headline:** section headings (What we do, Committee, Membership) and the About statement.
+- **Headline:** the "What we do" heading and the About statement.
 - **Statement:** the registration number inside the record sheet (lining figures), the three aim titles and the four memorandum clauses.
-- **Title:** the sheet title ("On the record"), the committee names, the "How funds are used" heading in its margin, and the phone number.
-- **Lead:** the aim texts and the membership values.
+- **Title:** the sheet title ("On the record") and the "How funds are used" heading in its margin.
+- **Lead:** the aim texts.
 - **Body:** the first screen's intro line, register entries, roles and running text.
 - **Label:** field names, notes, the dateline and the legal line, in sentence case.
-- **Identifier:** the NGO Darpan ID and the phone number.
+- **Identifier:** the NGO Darpan ID.
 
 ### Named Rules
 **The Upright Voice Rule.** Headlines are upright. No italic words, no coloured or gradient words, no eyebrow above them.
 
 **The Weight Floor Rule.** Newsreader runs at 350 only at 48px and above; anything smaller is 400 or heavier, so thin hairlines never reach older eyes at small sizes. The poster drops to 400 below 390px wide, where it falls under 48px.
 
-**The Copyable Identifier Rule.** Only the NGO Darpan ID and the phone number are set in the mono. Money never goes in it (it has no ₹).
+**The Copyable Identifier Rule.** Only the NGO Darpan ID is set in the mono. Money never goes in it (it has no ₹).
 
 ## Layout
 
 The kit's `.wrap` container (1280px max; 80px side margins from 1024px, 48px from 640px, 24px on phones) and its 12-column grid hold every section.
 
-- **First screen:** the full viewport, capped at 900px, laid on the 12-column grid. The poster headline runs across all twelve columns, three lines, flush left with "together." set right. The circles sit behind the headline's row, bleeding 12vw past the right edge (30vw on phones), so the page crops them at the top and right. Under a hairline, the folio: the intro in columns 1–5 and the two pills right-aligned in columns 7–12 from 1024px (stacked full width on phones). At the foot, the dateline ("Registered No. …" and the locality) in columns 1–5 on the fade-to-mist band. No scroll cue; the glass pill is the route to the record. On a 390px phone the intro ends by about 47% of the screen and both pills by about 64%, each on its own backing.
+- **First screen:** the full viewport, capped at 900px, laid on the 12-column grid. The poster headline runs across all twelve columns, three lines, flush left with "together." set right. The circles sit behind the headline's row, bleeding 12vw past the right edge (30vw on phones), so the page crops them at the top and right. Under a hairline, the folio: the intro in columns 1–5 and the two pills right-aligned in columns 7–12 from 1024px (stacked full width on phones). At the foot, the dateline ("Registered No. …") in columns 1–5 on the fade-to-mist band. No scroll cue; the glass pill is the route to the record. On a 390px phone the intro ends by about 47% of the screen and both pills by about 64%, each on its own backing.
 - **About and the record:** the statement in columns 1–6 at Headline size, the frosted "On the record" sheet in columns 8–12 with the registration number set at Statement size as its first row, stacking statement-first below 1024px.
 - **What we do:** a ruled index on deep teal lit from the top-right: three rows, the title in columns 1–6 at Statement size and the text in columns 7–11, stacked below 1024px. No cards.
-- **Committee:** an imprint list in columns 1–7 (name left, role right on one rule from 768px, stacked below), with the heading in columns 10–12. The list grows by one rule per entry in `lib/site.ts`; nothing depends on the count.
-- **Membership:** the heading in columns 1–3 and a four-cell hairline strip in columns 5–12 (two by two from 640px, one column below).
 - **How funds are used:** the heading at Title size in columns 1–3 and the four clauses at Statement size in columns 4–12; the section's last 256px fade pale to mist to deep so the page descends into the close.
-- **Contact:** the poster title, then a reach group (WhatsApp pill, the phone number at Title size, email) in columns 1–5 and the office in columns 7–12; the second pair of circles rises from the bottom-left corner with the gold lens under the legal line.
+- **Contact:** the poster title, then a reach group (WhatsApp pill, email) in columns 1–5; the second pair of circles rises from the bottom-left corner with the gold lens under the legal line.
 
 Sections are as tall as their content. Section padding is 96px (64px below 640px).
 
@@ -245,7 +243,7 @@ Circles and soft rectangles. Buttons and nav items are pills (999px). Glass and 
 - **The record panel** carries the real seal on its top corner, tilted −8°.
 
 ### Dateline
-A hairline-topped label line at the first screen's foot in Ink: "Registered No." plus the registration number, then the area and city, as two spans with a gap (never joined with a dot). It puts the proof above the fold.
+A hairline-topped label line at the first screen's foot in Ink: "Registered No." plus the registration number. It puts the proof above the fold.
 
 ### Navigation
 - **At rest:** transparent over the first screen. The white logo mark and the full name "A & A Welfare Society" (wrapping on two lines at 320px, never shortened), nav pills on a translucent abyss, and the gold Contact pill on the right.
@@ -276,5 +274,5 @@ Two overlapping circles in one inline SVG: clear centres, light rims, a thin iri
 - **Don't** blur large areas or animate the grain.
 - **Don't** add photographs that are not the Society's own; empty photo slots stay empty.
 - **Don't** add numbered markers to things that are not a sequence, tracked all-caps eyebrows, or arrows after every link.
-- **Don't** centre a section, bring back the scroll cue, or put the aims, the committee or the membership facts in cards.
+- **Don't** centre a section, bring back the scroll cue, or put the aims in cards.
 - **Don't** shorten the Society's name anywhere.
