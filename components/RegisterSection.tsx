@@ -1,14 +1,15 @@
-type Props = { id: string; title: string; note?: string; children: React.ReactNode };
+type Ground = "light" | "mist" | "deep";
+type Props = { id: string; title: string; note?: string; ground?: Ground; children: React.ReactNode };
 
-export function RegisterSection({ id, title, note, children }: Props) {
+export function RegisterSection({ id, title, note, ground = "light", children }: Props) {
   return (
-    <section className="reg" id={id} aria-labelledby={`${id}-h`}>
+    <section className={`reg reg--${ground}${ground === "deep" ? " ground-inverse" : ""}`} id={id} aria-labelledby={`${id}-h`}>
       <div className="wrap">
-        <div className="reg__side">
+        <div className="reg__head">
           <h2 id={`${id}-h`}>{title}</h2>
           {note && <p className="reg__note">{note}</p>}
         </div>
-        <div className="reg__main">{children}</div>
+        {children}
       </div>
     </section>
   );

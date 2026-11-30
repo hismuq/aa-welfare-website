@@ -3,10 +3,12 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { RegisterRow } from "@/components/RegisterRow";
 import { RegisterSection } from "@/components/RegisterSection";
+import { RecordPanel } from "@/components/RecordPanel";
 import { committee, committeeFiled, focusAreas, principles, site } from "@/lib/site";
 import { photo } from "@/lib/photos";
 
 export default function Home() {
+  const r = site.registration;
   const c = site.contact;
   const m = site.membership;
   const workPhoto = photo("work");
@@ -33,15 +35,28 @@ export default function Home() {
       <Header />
       <main id="top">
         <Hero />
-        <div className="leaf">
-          <RegisterSection id="about" title="About us">
-            <p className="statement">{site.about}</p>
-          </RegisterSection>
+        <div className="sections">
+          <section className="reg reg--about" id="about" aria-labelledby="about-h">
+            <h2 id="about-h" className="sr-only">About us</h2>
+            <div className="wrap about">
+              <p className="statement">{site.about}</p>
+              <div className="about__record">
+                <RecordPanel id="record" title="On the record" seal>
+                  <RegisterRow label="Registration">{r.number}, {r.date}</RegisterRow>
+                  <RegisterRow label="Act">{r.act}</RegisterRow>
+                  <RegisterRow label="NGO Darpan ID"><span className="id">{r.darpanId}</span></RegisterRow>
+                  <RegisterRow label="Works on">{site.tagline}</RegisterRow>
+                  <RegisterRow label="Funded by">{site.funding}</RegisterRow>
+                </RecordPanel>
+                <a className="btn btn--secondary" href={site.darpanHref} target="_blank" rel="noopener noreferrer">Check on NGO Darpan</a>
+              </div>
+            </div>
+          </section>
 
-          <RegisterSection id="work" title="What we do" note="Each aim comes from the Society's registered memorandum.">
+          <RegisterSection id="work" title="What we do" note="Each aim comes from the Society’s registered memorandum." ground="deep">
             <ul className="aims">
               {focusAreas.map((f) => (
-                <li key={f.title}><h3>{f.title}</h3><p>{f.text}</p></li>
+                <li className="aim" key={f.title}><span className="aim__orb" aria-hidden="true" /><h3>{f.title}</h3><p>{f.text}</p></li>
               ))}
             </ul>
             {workPhoto && (
@@ -60,16 +75,16 @@ export default function Home() {
             )}
           </RegisterSection>
 
-          <RegisterSection id="membership" title="Membership">
-            <dl className="entries record">
+          <RegisterSection id="membership" title="Membership" ground="mist">
+            <RecordPanel title="Joining the Society">
               <RegisterRow label="Who can join">{m.eligibility}</RegisterRow>
               <RegisterRow label="Category">{m.category}</RegisterRow>
               <RegisterRow label="Admission fee">{m.admissionFee}</RegisterRow>
               <RegisterRow label="Subscription">{m.subscription}</RegisterRow>
-            </dl>
+            </RecordPanel>
           </RegisterSection>
 
-          <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society's memorandum.">
+          <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society’s memorandum.">
             <ul className="clauses">
               {principles.map((p) => (<li key={p}>{p}</li>))}
             </ul>

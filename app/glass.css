@@ -52,3 +52,42 @@
 @keyframes orb-in-a { from { opacity: 0; transform: translateY(-120px); } }
 @keyframes orb-in-b { from { opacity: 0; transform: translateY(120px); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+
+.glass-panel {
+  position: relative; width: 100%; padding: var(--s-6) 30px var(--s-3); border-radius: var(--r-lg);
+  scroll-margin-top: calc(var(--nav) + var(--s-7));
+  background: color-mix(in oklab, var(--pale) 62%, transparent);
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 90%, transparent);
+  box-shadow: 0 24px 60px -24px color-mix(in oklab, var(--deep) 35%, transparent);
+}
+.reg--about .glass-panel { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.reg--mist .glass-panel { max-width: 760px; background: color-mix(in oklab, var(--pale) 78%, transparent); }
+:root .glass-panel__title { margin-bottom: var(--s-4); font-size: var(--t-h3); line-height: 1.15; letter-spacing: -0.01em; }
+.glass-panel--sealed .glass-panel__title { padding-right: 96px; }
+.glass-panel__seal { position: absolute; top: -34px; right: 22px; width: 104px; height: auto; rotate: -8deg; }
+.glass-panel .entries { border-top: 0; font-variant-numeric: tabular-nums; }
+.glass-panel .entry { border-bottom: 0; border-top: 1px solid color-mix(in oklab, var(--teal) 14%, transparent); }
+@media (min-width: 640px) {
+  .glass-panel .entry { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; }
+}
+@media (max-width: 639px) {
+  .glass-panel { padding-inline: var(--s-5); }
+  .glass-panel__seal { width: 84px; top: -30px; right: 16px; }
+  .glass-panel--sealed .glass-panel__title { padding-right: 80px; }
+}
+
+.reg--deep { background: radial-gradient(120% 140% at 50% 0%, var(--teal), var(--deep) 60%, var(--abyss)); }
+.aims { display: grid; gap: var(--s-4); }
+.aim {
+  display: grid; align-content: start; gap: var(--s-3); padding: 28px; border-radius: var(--r-lg);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--p-inv-ink) 12%, transparent), color-mix(in oklab, var(--p-inv-ink) 3%, transparent));
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 16%, transparent);
+}
+.aim__orb {
+  width: 44px; height: 44px; margin-bottom: var(--s-4); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--p-inv-ink) 90%, transparent), color-mix(in oklab, var(--p-inv-ink) 15%, transparent) 45%, color-mix(in oklab, var(--foil) 35%, transparent) 80%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-inv-ink) 50%, transparent);
+}
+:root .aim h3 { font-size: var(--t-h3); line-height: 1.15; letter-spacing: -0.01em; }
+.aim p { color: var(--on-teal); }
+@media (min-width: 768px) { .aims { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
