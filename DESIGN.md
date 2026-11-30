@@ -1,6 +1,6 @@
 ---
 name: A & A Welfare Society
-description: Deep teal fading to light, two glass circles that meet, and a calm serif voice.
+description: Deep teal fading to light, two glass circles cropped by the page edge with the motto’s last word on their gold meeting point, and a calm serif voice set like a broadsheet.
 colors:
   abyss: "#021F1E"
   deep: "#063C39"
@@ -17,6 +17,13 @@ colors:
   rim-rose: "#FF9FC4"
   rim-gold: "#F3D68E"
 typography:
+  poster:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "min(clamp(48px, 8.4vw + 7px, 128px), 12.5vw)"
+    fontWeight: 350
+    lineHeight: 0.92
+    letterSpacing: "-0.025em"
+    fontVariation: "'opsz' 72"
   display:
     fontFamily: "Newsreader, Georgia, serif"
     fontSize: "clamp(48px, 4.19vw + 31.66px, 92px)"
@@ -119,7 +126,9 @@ components:
 
 **Creative North Star: "Two circles, one society"**
 
-The site opens in deep water: a teal that starts almost black at the top of the screen and clears to a pale mist, like light reaching down through a calm pool. Two large glass circles hang in it, overlapping the way the two A's of the logo share one crossbar. Where they overlap, the Society's gold glows. They are the two families who founded it, and the whole page is about what they hold in common.
+The site opens in deep water: a teal that starts almost black at the top of the screen and clears to a pale mist, like light reaching down through a calm pool. Two large glass circles hang in it, cropped by the top and right of the page, overlapping the way the two A's of the logo share one crossbar. Where they overlap, the Society's gold glows, and the motto's last word, "together.", is set alone at the right edge so it rests on that light. They are the two families who founded it, and the whole page is about what they hold in common.
+
+The page is typeset like a broadsheet front page: one 128px poster headline set flush left with its last word set right, a hairline folio under it (the intro at the left, the two actions at the right), and a dateline with the registration number at the hero's foot. Below it, seven beats that never share a shape: a statement beside a frosted sheet, a ruled index on deep teal, an imprint list with its heading in the right margin, a four-cell strip, a tall column of quoted clauses that pours into deep, and a close where the circles rise again from the bottom-left corner.
 
 The voice is a calm serif (Newsreader) set large and upright, with Atkinson Hyperlegible underneath for every word a member has to read: the body, labels and buttons. Older members still get 18–19px text with real contrast; the serif only carries headlines and the About statement. Facts sit on frosted glass panels rather than ruled ledger lines, but they stay facts: the registration panel is titled "On the record", and nothing on the page is invented.
 
@@ -128,8 +137,9 @@ Motion is slow and optional. The circles drift like breathing, part as you scrol
 Reference: Polpharma Biologics (Awwwards Site of the Day, 25 November 2026), chosen by the owner. Rejected: the previous "Stamped Register" (too plain to the owner), a bound book, a poster and a line-drawn neighbourhood.
 
 **Key Characteristics:**
-- A deep-to-light teal fade on the first screen and at the close.
-- Two overlapping glass circles with a gold lens: the one signature shape.
+- A deep-to-light teal fade on the first screen, a light-to-deep fade before the close.
+- Two overlapping glass circles with a gold lens, cropped by the page's corners: the one signature shape. The motto's last word rests on their meeting point.
+- No section repeats its neighbour's shape; nothing is centred.
 - Newsreader, upright and large, for headlines; Atkinson for reading.
 - Frosted glass panels for facts; soft teal shadows; pill buttons.
 - Fine static grain on teal grounds; slow, pausable motion.
@@ -163,7 +173,7 @@ A teal world from abyss to mist, with gold kept for light and for the seal.
 
 **The Rim Only Rule.** The three rim colours exist only on the circles' edges. If a rim colour appears anywhere else, it is a bug.
 
-**The Dark Behind Words Rule.** White or On-Teal text sits only where the fade is still dark (the top 64% of the first screen), or on its own dark backing. Measure against the pixels actually behind the text.
+**The Dark Behind Words Rule.** White or On-Teal text sits only where the fade is still Society Teal or darker, or on its own dark backing. The first screen holds teal until 168px above its foot, so the folio always sits on teal and only the ink dateline sits on the fade-to-mist band. Measure against the pixels actually behind the text, including the gold lens under the last word (large text, 3:1 at least; 3.9:1 measured).
 
 ## Typography
 
@@ -174,19 +184,20 @@ A teal world from abyss to mist, with gold kept for light and for the seal.
 **Character:** A literary serif for what the Society says, and a typeface drawn for low-vision readers for everything a member must read or tap. The serif is the voice; Atkinson is the help.
 
 ### Hierarchy
-- **Display:** the first screen's headline, "Serving our neighbourhood, together.", and "Talk to the Society". Nothing else.
-- **Headline:** section headings (What we do, Committee, Membership, How funds are used).
-- **Statement:** the About statement, alone beside the record panel.
-- **Title:** panel titles ("On the record"), the three aims and the committee names.
-- **Lead:** the first screen's intro line and the memorandum clauses.
-- **Body:** register entries and running text.
-- **Label:** field names, notes, roles and the legal line, in sentence case.
+- **Poster:** the first screen's headline, "Serving our neighbourhood, together.", and "Talk to the Society". Nothing else. The headline's last word is split off in the component and set as its own right-aligned line, so a volunteer can still edit the motto in one place.
+- **Display:** kept as a token; nothing uses it today.
+- **Headline:** section headings (What we do, Committee, Membership) and the About statement.
+- **Statement:** the registration number inside the record sheet (lining figures), the three aim titles and the four memorandum clauses.
+- **Title:** the sheet title ("On the record"), the committee names, the "How funds are used" heading in its margin, and the phone number.
+- **Lead:** the aim texts and the membership values.
+- **Body:** the first screen's intro line, register entries, roles and running text.
+- **Label:** field names, notes, the dateline and the legal line, in sentence case.
 - **Identifier:** the NGO Darpan ID and the phone number.
 
 ### Named Rules
 **The Upright Voice Rule.** Headlines are upright. No italic words, no coloured or gradient words, no eyebrow above them.
 
-**The Weight Floor Rule.** Newsreader runs at 350 only at 48px and above; anything smaller is 400 or heavier, so thin hairlines never reach older eyes at small sizes.
+**The Weight Floor Rule.** Newsreader runs at 350 only at 48px and above; anything smaller is 400 or heavier, so thin hairlines never reach older eyes at small sizes. The poster drops to 400 below 390px wide, where it falls under 48px.
 
 **The Copyable Identifier Rule.** Only the NGO Darpan ID and the phone number are set in the mono. Money never goes in it (it has no ₹).
 
@@ -194,12 +205,13 @@ A teal world from abyss to mist, with gold kept for light and for the seal.
 
 The kit's `.wrap` container (1280px max; 80px side margins from 1024px, 48px from 640px, 24px on phones) and its 12-column grid hold every section.
 
-- **First screen:** the full viewport, capped at 900px, with the copy centred. On a 390px phone the headline, the intro line and both buttons must end above 64% of the screen's height.
-- **About and the record:** the statement on the left (about seven columns) and the "On the record" panel on the right (about five), stacking statement-first below 1024px.
-- **What we do:** three aim panels side by side from 768px, stacked below that.
-- **Committee:** two columns from 640px, three from 1024px.
-- **Membership:** one glass panel, about eight columns wide.
-- **Contact:** a full-bleed deep-to-abyss ground with the circles behind it.
+- **First screen:** the full viewport, capped at 900px, laid on the 12-column grid. The poster headline runs across all twelve columns, three lines, flush left with "together." set right. The circles sit behind the headline's row, bleeding 12vw past the right edge (30vw on phones), so the page crops them at the top and right. Under a hairline, the folio: the intro in columns 1–5 and the two pills right-aligned in columns 7–12 from 1024px (stacked full width on phones). At the foot, the dateline ("Registered No. …" and the locality) in columns 1–5 on the fade-to-mist band. No scroll cue; the glass pill is the route to the record. On a 390px phone the intro ends by about 47% of the screen and both pills by about 64%, each on its own backing.
+- **About and the record:** the statement in columns 1–6 at Headline size, the frosted "On the record" sheet in columns 8–12 with the registration number set at Statement size as its first row, stacking statement-first below 1024px.
+- **What we do:** a ruled index on deep teal lit from the top-right: three rows, the title in columns 1–6 at Statement size and the text in columns 7–11, stacked below 1024px. No cards.
+- **Committee:** an imprint list in columns 1–7 (name left, role right on one rule from 768px, stacked below), with the heading in columns 10–12. The list grows by one rule per entry in `lib/site.ts`; nothing depends on the count.
+- **Membership:** the heading in columns 1–3 and a four-cell hairline strip in columns 5–12 (two by two from 640px, one column below).
+- **How funds are used:** the heading at Title size in columns 1–3 and the four clauses at Statement size in columns 4–12; the section's last 256px fade pale to mist to deep so the page descends into the close.
+- **Contact:** the poster title, then a reach group (WhatsApp pill, the phone number at Title size, email) in columns 1–5 and the office in columns 7–12; the second pair of circles rises from the bottom-left corner with the gold lens under the legal line.
 
 Sections are as tall as their content. Section padding is 96px (64px below 640px).
 
@@ -232,6 +244,9 @@ Circles and soft rectangles. Buttons and nav items are pills (999px). Glass and 
 - **Content:** a Newsreader title, then register rows (field name in Muted label type, entry in body type, 1px rules between).
 - **The record panel** carries the real seal on its top corner, tilted −8°.
 
+### Dateline
+A hairline-topped label line at the first screen's foot in Ink: "Registered No." plus the registration number, then the area and city, as two spans with a gap (never joined with a dot). It puts the proof above the fold.
+
 ### Navigation
 - **At rest:** transparent over the first screen. The white logo mark and the full name "A & A Welfare Society" (wrapping on two lines at 320px, never shortened), nav pills on a translucent abyss, and the gold Contact pill on the right.
 - **Scrolled:** a frosted abyss bar (78%) that fades in over the first 120px of scroll.
@@ -239,10 +254,12 @@ Circles and soft rectangles. Buttons and nav items are pills (999px). Glass and 
 
 ### Glass circles (signature)
 Two overlapping circles in one inline SVG: clear centres, light rims, a thin iridescent arc on the inner edges and a blurred gold lens where they overlap.
+- **Hero variant:** clear glass (fill edge 16%, rims up to 62%) because the headline crosses it; a 1000 × 620 view box pinned to the headline's row and bled past the right edge, so the lens lands under "together." at every width. Circle A enters from the top-right behind the nav; circle B shows as a crescent at the right edge.
+- **Contact variant:** today's fuller glass, rising from the bottom-left corner, cropped by the left and bottom edges.
 - **Drift:** they drift over 18–22s, using the kit's loop with its pause button. The drift runs only with JavaScript, at 640px and wider, and without reduced motion.
-- **Scroll:** they part as the first screen scrolls away, and a second pair meets at the contact section. Both use scroll-driven CSS; without support, the circles simply rest overlapped.
-- **Pointer light:** with a fine pointer, a soft glint follows the cursor along the rims.
-- **Opening:** once on load, the circles slide in and the headline rises, all within 1s.
+- **Scroll:** the hero pair slides 8vw right and fades to 35% over the first screen's height, and its gold dies out over the first 60vh; the contact pair slides together from 120 units apart and its gold brightens as the section enters. The aim rows light from 72% to full as each reaches the middle of the screen. All scroll-driven CSS behind `@supports`; without support the circles rest overlapped with the gold at full strength.
+- **Pointer light:** with a fine pointer and no reduced-motion preference, a soft pale glint (10%) follows the cursor inside circle A. One small client component writes two custom properties; nothing else reacts.
+- **Opening:** once on load, the circles slide in 60px from the right and the poster, folio and dateline rise 160ms apart, all within 1s, CSS only.
 
 ## Do's and Don'ts
 
@@ -259,4 +276,5 @@ Two overlapping circles in one inline SVG: clear centres, light rims, a thin iri
 - **Don't** blur large areas or animate the grain.
 - **Don't** add photographs that are not the Society's own; empty photo slots stay empty.
 - **Don't** add numbered markers to things that are not a sequence, tracked all-caps eyebrows, or arrows after every link.
+- **Don't** centre a section, bring back the scroll cue, or put the aims, the committee or the membership facts in cards.
 - **Don't** shorten the Society's name anywhere.
