@@ -48,6 +48,7 @@ const tokens = `:root {
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.025em;
   --t-display: clamp(48px, 4.19vw + 31.66px, 92px);
+  --t-poster: clamp(48px, 8.4vw + 7px, 128px);
   --t-statement: clamp(30px, 0.952vw + 26.29px, 40px);
   --t-h1: var(--t-display);
   --t-h2: clamp(34px, 1.714vw + 27.31px, 52px);
