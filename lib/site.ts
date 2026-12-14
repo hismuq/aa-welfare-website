@@ -6,20 +6,21 @@ export const site = {
   mainAction: "Send a WhatsApp message",
   motto: "Serving our neighbourhood, together.",
   intro:
-    "A & A Welfare Society is a registered society of families in Tolichowki, Hyderabad, working on education, elder care and community welfare.",
-  tagline: "Education, elder care and community welfare in Tolichowki, Hyderabad.",
+    "A & A Welfare Society is a registered society of families working on education, elder care and community welfare.",
+  tagline: "Education, elder care and community welfare.",
   about:
-    "Neighbours in Tolichowki founded the Society in 2023 to keep its members united, help poor and needy people get an education, and solve problems in the community on social grounds.",
+    "Neighbouring families founded the Society in 2023 to keep its members united, help poor and needy people get an education, and solve problems in the community on social grounds.",
   funding: "Its own members and their families. The Society takes no public donations.",
   membersNote: {
     title: "Members only",
     text: "contributions are accepted from members and their families by bank transfer to the Society’s account. Ask the Treasurer for details.",
   },
-  url: "https://aandawelfare.org", // TODO: replace with your real domain once bought
+  url: "https://aa-welfare-website.hismuq.workers.dev", // replace with the eu.org domain once nic.eu.org approves it
 
   registration: {
     number: "316 of 2023",
     date: "19 September 2023",
+    dateIso: "2023-09-19", // same date as above, in the YYYY-MM-DD form search engines read
     act: "Telangana Societies Registration Act, 2001",
     darpanId: "TS/2023/0373333",
     fcra: false,

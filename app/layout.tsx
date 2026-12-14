@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Newsreader } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import "./glass.css";
+import "./swiss.css";
 import "./links.css";
 import { site } from "@/lib/site";
 import { KitScripts } from "@/components/KitScripts";
 
-const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--face-text", display: "swap" });
-const mono = Atkinson_Hyperlegible_Mono({ subsets: ["latin"], variable: "--face-mono", display: "swap" });
-const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal"], variable: "--face-serif", display: "swap" });
+const text = Inter({ subsets: ["latin"], variable: "--face-text", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--face-mono", display: "swap" });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--face-display", display: "swap" });
 
-const description = `${site.name} runs education, elder care and community welfare work in Tolichowki, Hyderabad. Registered society No. ${site.registration.number}.`;
+const description = `${site.name} runs education, elder care and community welfare work for its members and community. Registered society No. ${site.registration.number}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: welfare society in Tolichowki, Hyderabad`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: a registered welfare society`, template: `%s | ${site.name}` },
   description,
+  alternates: { canonical: "/" },
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   openGraph: {
-    title: `${site.name}: welfare society in Tolichowki, Hyderabad`,
-    description: "Education, elder care and community welfare, run by members in Tolichowki.",
+    title: `${site.name}: a registered welfare society`,
+    description: "Education, elder care and community welfare, run by its members.",
     type: "website",
     locale: "en_IN",
     siteName: site.name,
@@ -29,42 +30,38 @@ export const metadata: Metadata = {
   other: { "site-kind": "other", "page-type": "service" },
 };
 
-export const viewport: Viewport = { themeColor: "#021f1e", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#faf9f5", viewportFit: "cover" };
 
 const tokens = `:root {
-  --abyss: #021f1e; --deep: #063c39; --teal: #0b5a55; --fade: #6fa79e; --mist: #e6f0ed; --pale: #f4f8f7;
-  --on-teal: #d3e6e1; --foil: #e2b65c; --seal-gold: #c8932e;
-  --rim-cyan: #7ef0e0; --rim-rose: #ff9fc4; --rim-gold: #f3d68e;
-  --p-bg: var(--pale); --p-surface: var(--mist); --p-ink: #12211f; --p-muted: #4e5f5b;
-  --p-accent: var(--teal); --p-accent-ink: var(--pale); --p-action: var(--teal); --p-action-ink: var(--pale);
-  --p-inv-bg: var(--deep); --p-inv-surface: var(--abyss); --p-inv-ink: #fbfcfb; --p-inv-muted: var(--on-teal);
-  --p-inv-accent: var(--foil); --p-inv-accent-ink: var(--abyss); --p-inv-action: #fbfcfb; --p-inv-action-ink: var(--teal);
-  --rule: #cfdbd7;
-  --font-serif: var(--face-serif), Georgia, serif;
-  --font-display: var(--font-serif);
+  --paper: #faf9f5; --paper-2: #efe9de; --ink: #141413; --graphite: #6c6a64; --hairline: #e6dfd8;
+  --obsidian: #181715; --obsidian-2: #252320; --on-obsidian: #a09d96; --coral: #cc785c; --coral-deep: #a9583e;
+  --p-bg: var(--paper); --p-surface: var(--paper-2); --p-ink: var(--ink); --p-muted: var(--graphite);
+  --p-accent: var(--coral-deep); --p-accent-ink: var(--paper); --p-action: var(--coral-deep); --p-action-ink: var(--paper);
+  --p-inv-bg: var(--obsidian); --p-inv-surface: var(--obsidian-2); --p-inv-ink: var(--paper); --p-inv-muted: var(--on-obsidian);
+  --p-inv-accent: var(--paper); --p-inv-accent-ink: var(--obsidian); --p-inv-action: var(--paper); --p-inv-action-ink: var(--obsidian);
+  --rule: var(--hairline);
+  --font-display: var(--face-display), Garamond, "Times New Roman", serif;
   --font-text: var(--face-text), system-ui, sans-serif;
   --font-mono: var(--face-mono), ui-monospace, monospace;
-  --display-weight: 350;
+  --display-weight: 500;
   --display-tracking: -0.02em;
-  --display-tracking-xl: -0.025em;
-  --t-display: clamp(48px, 4.19vw + 31.66px, 92px);
-  --t-poster: clamp(48px, 8.4vw + 7px, 128px);
-  --t-statement: clamp(30px, 0.952vw + 26.29px, 40px);
-  --t-h1: var(--t-display);
-  --t-h2: clamp(34px, 1.714vw + 27.31px, 52px);
-  --t-h3: clamp(24px, 0.381vw + 22.51px, 28px);
-  --btn-h: 48px;
+  --t-poster: clamp(42px, 7.4vw + 4px, 112px);
+  --t-h1: var(--t-poster);
+  --t-h2: clamp(32px, 2.4vw + 22px, 56px);
+  --t-statement: clamp(24px, 1.1vw + 19.7px, 36px);
+  --t-h3: clamp(24px, 0.6vw + 21.7px, 30px);
   --t-lead: clamp(19px, 0.381vw + 17.51px, 23px);
   --t-body: clamp(18px, 0.095vw + 17.63px, 19px);
   --t-small: 16px;
-  --t-label: 15px;
-  --sec-pad: 96px;
+  --t-label: 14px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sec-pad: 128px;
 }
-@media (max-width: 639px) { :root { --sec-pad: 64px; } }`;
+@media (max-width: 639px) { :root { --sec-pad: 72px; } }`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${text.variable} ${mono.variable} ${serif.variable}`} data-type="service" data-radius="round" data-buttons="pill" data-motion="" suppressHydrationWarning>
+    <html lang="en" className={`${text.variable} ${mono.variable} ${display.variable}`} data-type="service" data-radius="soft" data-buttons="solid" data-motion="" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="/assets/system.css" />
         <link rel="stylesheet" href="/assets/ui/cards.css" />

@@ -1,31 +1,28 @@
-import { GlassOrbs } from "./GlassOrbs";
-import { PointerLight } from "./PointerLight";
+import { MonogramPlate } from "./MonogramPlate";
+import { PlatePointer } from "./PlatePointer";
 import { site } from "@/lib/site";
 
 export function Hero() {
-  const words = site.motto.trim().split(" ");
-  const last = words.pop();
+  const r = site.registration;
   return (
-    <section className="hero ground-inverse" data-ui-pause-host aria-labelledby="hero-h">
-      <div className="wrap hero__copy">
-        <div className="hero__poster">
-          <GlassOrbs variant="hero" />
-          <h1 id="hero-h">
-            {words.join(" ")} <span className="hero__last">{last}</span>
-          </h1>
-        </div>
-        <div className="hero__folio">
-          <p className="hero__lead">{site.intro}</p>
-          <div className="hero__actions">
+    <section className="masthead" aria-labelledby="hero-h">
+      <div className="wrap masthead__grid">
+        <p className="masthead__meta">
+          <span>Registered society</span>
+          <span>No. {r.number}</span>
+          <span>{r.date}</span>
+        </p>
+        <h1 id="hero-h" className="masthead__title">{site.motto}</h1>
+        <div className="masthead__folio">
+          <p className="masthead__lead">{site.intro}</p>
+          <div className="masthead__actions">
             <a className="btn btn--primary" href={site.contact.whatsappHref}>{site.mainAction}</a>
-            <a className="btn btn--glass" href="#record">See our registration</a>
+            <a className="btn btn--secondary" href="#record">See our registration</a>
           </div>
         </div>
-        <p className="hero__dateline">
-          <span>Registered No. {site.registration.number}</span>
-        </p>
+        <MonogramPlate />
       </div>
-      <PointerLight />
+      <PlatePointer />
     </section>
   );
 }

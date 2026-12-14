@@ -1,4 +1,3 @@
-import { GlassOrbs } from "./GlassOrbs";
 import { RegisterRow } from "./RegisterRow";
 import { site } from "@/lib/site";
 
@@ -7,8 +6,8 @@ export function Footer() {
   const r = site.registration;
   return (
     <footer className="contact ground-inverse" id="contact" aria-labelledby="contact-h">
-      <GlassOrbs variant="contact" />
       <div className="wrap">
+        <p className="sec-index">04 / Contact</p>
         <h2 id="contact-h" className="contact__title">Talk to the Society</h2>
         <div className="contact__grid">
           <dl className="entries contact__reach">

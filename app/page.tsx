@@ -16,7 +16,17 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "NGO",
     name: site.name,
+    legalName: site.registeredName,
+    url: site.url,
+    logo: new URL("/logo-mark.svg", site.url).href,
+    description: site.intro,
     email: c.email,
+    foundingDate: r.dateIso,
+    identifier: [
+      { "@type": "PropertyValue", propertyID: "Registration No.", value: r.number, description: r.act },
+      { "@type": "PropertyValue", propertyID: "NGO Darpan ID", value: r.darpanId },
+    ],
+    knowsAbout: focusAreas.map((f) => f.title),
   };
 
   return (
@@ -26,12 +36,15 @@ export default function Home() {
         <Hero />
         <div className="sections">
           <section className="reg reg--about" id="about" aria-labelledby="about-h">
-            <h2 id="about-h" className="sr-only">About us</h2>
             <div className="wrap about">
-              <p className="statement">{site.about}</p>
+              <div className="about__text">
+                <p className="sec-index">01 / About</p>
+                <h2 id="about-h" className="sr-only">About us</h2>
+                <p className="statement">{site.about}</p>
+              </div>
               <div className="about__record">
                 <RecordPanel id="record" title="On the record" seal>
-                  <RegisterRow label="Registration"><span className="sheet__number">{r.number}</span>{r.date}</RegisterRow>
+                  <RegisterRow label="Registration"><span className="record__number">{r.number}</span>{r.date}</RegisterRow>
                   <RegisterRow label="Act">{r.act}</RegisterRow>
                   <RegisterRow label="NGO Darpan ID"><span className="id">{r.darpanId}</span></RegisterRow>
                   <RegisterRow label="Works on">{site.tagline}</RegisterRow>
@@ -42,10 +55,14 @@ export default function Home() {
             </div>
           </section>
 
-          <RegisterSection id="work" title="What we do" note="Each aim comes from the Society’s registered memorandum." ground="deep">
+          <RegisterSection id="work" index="02 / Work" title="What we do" note="Each aim comes from the Society’s registered memorandum." ground="deep">
             <ul className="aims">
-              {focusAreas.map((f) => (
-                <li className="aim" key={f.title}><h3>{f.title}</h3><p>{f.text}</p></li>
+              {focusAreas.map((f, i) => (
+                <li className="aim" key={f.title}>
+                  <span className="aim__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </li>
               ))}
             </ul>
             {workPhoto && (
@@ -53,10 +70,10 @@ export default function Home() {
             )}
           </RegisterSection>
 
-          <RegisterSection id="funds" title="How funds are used" note="Quoted from the Society’s memorandum." className="reg--clauses">
-            <ul className="clauses">
+          <RegisterSection id="funds" index="03 / Funds" title="How funds are used" note="Quoted from the Society’s memorandum." className="reg--clauses">
+            <ol className="clauses">
               {principles.map((p) => (<li key={p}>{p}</li>))}
-            </ul>
+            </ol>
           </RegisterSection>
         </div>
       </main>

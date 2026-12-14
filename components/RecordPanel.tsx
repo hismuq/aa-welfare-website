@@ -4,9 +4,11 @@ type Props = { id?: string; title: string; seal?: boolean; children: React.React
 
 export function RecordPanel({ id, title, seal, children }: Props) {
   return (
-    <div className={`glass-panel${seal ? " glass-panel--sealed" : ""}`} id={id}>
-      <h3 className="glass-panel__title">{title}</h3>
-      {seal && <img className="glass-panel__seal" src="/seal.svg" alt={`Seal of ${site.name}`} width={104} height={104} />}
+    <div className="record" id={id}>
+      <div className="record__head">
+        <h3 className="record__title">{title}</h3>
+        {seal && <img className="record__seal" src="/seal.svg" alt={`Seal of ${site.name}`} width={88} height={88} />}
+      </div>
       <dl className="entries">{children}</dl>
     </div>
   );

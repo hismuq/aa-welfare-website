@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Icon, type IconName } from "@/components/Icon";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Links" };
+export const metadata: Metadata = { title: "Links", alternates: { canonical: "/links/" } };
 
 export default function Links() {
   const c = site.contact;
