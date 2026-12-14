@@ -9,7 +9,7 @@ Built with Next.js (App Router) and TypeScript, exported as a static site, so it
 
 | Path | What it is |
 |---|---|
-| `/` | Home: about, focus areas, commitments, committee, membership, registration, contact |
+| `/` | Home: registration, about, work, how funds are used, contact |
 | `/links/` | Phone-friendly link page for WhatsApp, Instagram or visiting cards |
 
 ## Run it on your computer
@@ -27,6 +27,8 @@ npm run dev        # open http://localhost:3000
 npm run build      # writes the finished site to /out
 npm start          # preview the /out folder locally
 ```
+
+### Other hosts
 
 Upload the contents of `out/` to any web host, or connect the repository to:
 
@@ -49,21 +51,37 @@ scripts fail to load. GitHub Pages cannot send custom security headers (HSTS, fr
 
 ## Updating content
 
-Almost everything (address, phone, registration, committee, membership fees, focus areas) lives in
-**`lib/site.ts`**. Edit that file, rebuild, and re-upload.
+Almost everything (registration, the WhatsApp link and email, the About text, how the Society is funded,
+focus areas) lives in **`lib/site.ts`**. Edit that file, rebuild, and re-upload.
+
+The site deliberately shows no committee, membership details, office address or phone number.
 
 Before going live:
 
-1. Update the `committee` list in `lib/site.ts` once the change in office bearers has been approved
-   and filed with the Registrar.
-2. Set `site.url` to the real domain.
-3. If the phone number is not on WhatsApp, remove the WhatsApp links in `app/page.tsx` and `app/links/page.tsx`.
+1. Set `site.url` to the real domain.
+2. "Send a WhatsApp message" is the site's main button (hero, footer, the phone bar and the top of
+   `/links/`, all using `site.contact.whatsappHref` and `site.mainAction`). If the number is not on
+   WhatsApp, change those two values in `lib/site.ts`.
+3. `public/share.jpg` (the picture shown when the link is shared) is a screenshot of the home page's
+   first screen; it only works once `site.url` is the real domain.
 
-## Brand
+## Photos
 
-Colours and fonts are in the top of `app/globals.css`:
-teal `#0B5A55`, deep teal `#083F3C`, gold `#C8932E`, mint `#EAF3F0`, ink `#1B2524`;
-Plus Jakarta Sans (headings) and Inter (body). Logo files are in `public/`.
+The home page has one photo slot. Drop the Society's own photograph into `public/photos/` and rebuild:
+
+| File | Where it shows |
+|---|---|
+| `public/photos/work.jpg` | under "What we do" (4:5; other shapes are cropped to fit) |
+
+A slot with no file simply does not render.
+
+## Brand and layout
+
+The look is written down in [DESIGN.md](DESIGN.md): a warm cream page with serif headlines (Cormorant
+Garamond), Inter body text and a sparing coral accent, adapted from the getdesign.md "Claude" design. It is built on the taste-skill 2.5.1 design kit, copied
+into `public/assets/` (do not edit those files). Colours, fonts and type sizes are the `:root` block in
+`app/layout.tsx` (the fonts load through `next/font`); page CSS is in `app/globals.css`. Logo files and the
+seal are in `public/`.
 
 ## Contributions policy
 

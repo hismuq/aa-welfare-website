@@ -1,0 +1,99 @@
+:root main > .masthead {
+  height: auto; position: relative; overflow: clip; background: var(--p-bg); color: var(--p-ink);
+  padding: calc(var(--nav) + var(--s-7)) 0 calc(var(--s-9) + var(--bar, 0px));
+}
+.masthead::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root main > .masthead > .wrap.masthead__grid { height: auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+
+.masthead__meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); margin: 0;
+  padding-bottom: var(--s-3); border-bottom: 1px solid var(--ink);
+  font: 500 var(--t-label)/1.3 var(--font-mono); color: var(--muted);
+}
+:root .masthead .masthead__title {
+  max-width: 13ch; margin: 0; font-size: var(--t-poster); font-weight: var(--display-weight); line-height: .92;
+  letter-spacing: -0.045em; text-wrap: balance; hyphens: manual;
+}
+
+.masthead__folio { display: grid; gap: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--ink); }
+:root .masthead .masthead__lead { max-width: 40ch; margin: 0; font-size: var(--t-lead); line-height: 1.45; color: var(--p-ink); text-wrap: pretty; }
+.masthead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+
+@property --depth { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.plate { --px: .5; --py: .5; --depth: 1; margin: 0; width: 100%; max-width: 460px; perspective: 1400px; }
+.plate__stage {
+  position: relative; aspect-ratio: 1; transform-style: preserve-3d;
+  background: var(--paper-2); outline: 1px solid var(--ink); outline-offset: -1px;
+  box-shadow: 0 48px 64px -36px rgb(20 20 19 / .38), 0 2px 0 rgb(20 20 19 / .06);
+  transform: rotateX(calc(9deg + (.5 - var(--py)) * 16deg)) rotateY(calc(-13deg + (var(--px) - .5) * 22deg));
+  transition: transform 900ms var(--ease-out);
+}
+.plate__layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  transform: translateZ(calc(var(--z) * var(--depth) * 16px));
+}
+.plate__grid, .plate__guides { overflow: hidden; }
+.plate__grid line { stroke: var(--hairline); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plate__guides :is(line, circle) { fill: none; stroke: var(--graphite); stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.plate__guides text { font: 500 4px var(--font-mono); fill: var(--graphite); }
+.plate__a path { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.plate__a, .plate__dot, .plate__bar { filter: drop-shadow(0 6px 5px rgb(20 20 19 / .16)); }
+.plate__dot circle { fill: var(--ink); }
+.plate__bar path { stroke: var(--coral); stroke-width: 8; stroke-linecap: round; transform-box: fill-box; transform-origin: left center; }
+.plate__caption {
+  display: flex; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-3);
+  font: 500 var(--t-label)/1.3 var(--font-mono); color: var(--muted);
+}
+
+@media (max-width: 639px) {
+  .masthead__actions { flex-direction: column; align-items: stretch; }
+  .masthead__actions .btn--primary { width: 100%; }
+}
+@media (min-width: 1024px) {
+  :root main > .masthead > .wrap.masthead__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); }
+  .masthead__meta { grid-column: 1 / -1; }
+  :root .masthead .masthead__title { grid-column: 1 / 9; grid-row: 2; align-self: end; }
+  .plate { grid-column: 9 / -1; grid-row: 2 / 4; align-self: end; justify-self: end; }
+  .masthead__folio { grid-column: 1 / 9; grid-row: 3; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  :root .masthead .masthead__lead { grid-column: 1 / 5; }
+  .masthead__actions { grid-column: 5 / -1; justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead__meta, .masthead__folio { animation: sw-fade 900ms var(--ease-out) both; }
+  :root .masthead .masthead__title { animation: sw-rise 900ms var(--ease-out) 80ms both; }
+  .masthead__folio { animation-delay: 240ms; }
+  .plate__stage { animation: plate-assemble 1600ms var(--ease-out) 120ms backwards; }
+  .plate__guides { animation: sw-fade 900ms var(--ease-out) 600ms backwards; }
+  .plate__a--1 { animation: plate-from-left 1200ms var(--ease-out) 380ms backwards; }
+  .plate__a--2 { animation: plate-from-right 1200ms var(--ease-out) 380ms backwards; }
+  .plate__dot { animation: plate-drop 900ms var(--ease-out) 900ms backwards; }
+  .plate__bar path { animation: sw-draw 800ms var(--ease-out) 1250ms backwards; }
+
+  @supports (animation-timeline: view()) {
+    @media (hover: none) {
+      .plate__stage, .plate__guides, .plate__a--1, .plate__a--2, .plate__dot, .plate__bar path { animation-duration: auto; animation-delay: 0s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+      .plate__stage { animation-range: entry 0% cover 45%; }
+      .plate__guides { animation-range: entry 30% cover 40%; }
+      .plate__a--1, .plate__a--2 { animation-range: entry 10% cover 42%; }
+      .plate__dot { animation-range: entry 40% cover 46%; }
+      .plate__bar path { animation-range: cover 30% cover 50%; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate { --depth: 0; }
+  .plate__stage { transform: none; transition: none; }
+}
+@keyframes plate-assemble { from { opacity: 0; transform: rotateX(58deg) rotateZ(-24deg) scale(.82); --depth: 4.5; } }
+@keyframes plate-from-left { from { opacity: 0; translate: -46% 0; } }
+@keyframes plate-from-right { from { opacity: 0; translate: 46% 0; } }
+@keyframes plate-drop { from { opacity: 0; translate: 0 -40%; } }
+@keyframes sw-fade { from { opacity: 0; } }
+@keyframes sw-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes sw-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes sw-draw { from { transform: scaleX(0); } }

@@ -8,8 +8,8 @@ web
 
 ## Users
 
-- **Existing members and their families.** People already involved with the Society. They usually arrive from WhatsApp, Instagram or a visiting card (often on the `/links` page, on a phone) and want contact details, the address, or to check something about the Society quickly.
-- **People checking legitimacy.** Officials, banks, partner organisations or anyone verifying that the Society is real and properly registered: the registration number, the Act, the NGO Darpan ID, the governing body and the registered address.
+- **Existing members and their families.** People already involved with the Society. They usually arrive from WhatsApp, Instagram or a visiting card (often on the `/links` page, on a phone) and want to reach the Society on WhatsApp or by email, or to check something about the Society quickly.
+- **People checking legitimacy.** Officials, banks, partner organisations or anyone verifying that the Society is real and properly registered: the registration number, the Act and the NGO Darpan ID. They check the governing body and the registered address on NGO Darpan, which the site links to.
 
 Prospective members and locals seeking help are secondary audiences and were not confirmed as primary ones.
 
@@ -24,7 +24,7 @@ The official website of A & A Welfare Society, a registered society in Tolichowk
 
 ## Operating Context
 
-- A static site with no server, database or forms. Contact happens by phone, WhatsApp, email or a visit in person.
+- A static site with no server, database or forms. Contact happens by WhatsApp or email.
 - `/links` is the phone-first entry point shared on WhatsApp, Instagram and visiting cards.
 - All content lives in `lib/site.ts`, which non-developers edit before each rebuild.
 
@@ -33,8 +33,8 @@ The official website of A & A Welfare Society, a registered society in Tolichowk
 - Next.js App Router with static export (`out/`). It can be hosted anywhere static.
 - **No public donation button, payment details or fundraising calls to action**, under the contributions policy above.
 - Not FCRA registered, so it cannot accept foreign contributions.
-- Membership: General category, age 21 and over, ₹100 admission fee, ₹100 subscription.
-- Pending facts: the committee list will change once the new office bearers are approved and filed with the Registrar, and the real domain is not yet set (`site.url` is a placeholder).
+- **No committee, membership details, office address or phone number on the site**, by the owner's decision. Verifiers find the governing body and the registered address on NGO Darpan.
+- The site is served on GitHub Pages at the domain in `site.url` (also set in `public/CNAME`). Change it in both places; canonical URLs, the sitemap and structured data all follow it.
 - English only (`lang="en"`). No other languages have been decided.
 
 ## Brand Commitments
@@ -54,8 +54,8 @@ The official website of A & A Welfare Society, a registered society in Tolichowk
 
 ## Product Principles
 
-1. **Proof over persuasion.** Registration facts, the committee and the principles are the core content. Make them easy to verify, not decorative.
-2. **Reachable in one tap.** Every contact route (call, WhatsApp, email, map) is immediate, above all on a phone.
+1. **Proof over persuasion.** Registration facts and the principles are the core content. Make them easy to verify, not decorative.
+2. **Reachable in one tap.** Every contact route (WhatsApp, email) is immediate, above all on a phone.
 3. **Never ask the public for money.** Nothing on the site may read as a fundraising appeal.
 4. **Only real facts.** Every number, photo and claim must come from the Society. Gaps stay as gaps.
 5. **Editable by volunteers.** Content stays in one plain data file that a non-developer can update.
