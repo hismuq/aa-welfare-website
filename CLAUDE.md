@@ -11,8 +11,8 @@ How to work on the A & A Welfare Society website. Read [PRODUCT.md](PRODUCT.md) 
 
 ## Design
 - Read DESIGN.md before any UI work. It overrides defaults and habits.
-- Colors, fonts, sizes, radii and easing come only from the tokens in globals.css.
-  - Today the tokens are defined in two places: palette and fonts in the `:root` string in `app/layout.tsx`, and spacing, type sizes, radii and easing in `public/assets/system.css` (vendored, read-only). `app/globals.css` uses them through `var()` and does not define its own.
+- Colors, fonts, sizes, radii and easing come only from the design tokens.
+  - The tokens are defined in two places: palette, fonts, type sizes, `--ease-out` and section padding in the `:root` string in `app/layout.tsx`, and the remaining spacing, radii and easing in `public/assets/system.css` (vendored, read-only). `app/globals.css` and the other page CSS use them through `var()`.
 - Visual work isn't done until you've looked at it at 1440px and 390px.
   - Use the `browse` skill for the check. Save screenshots to `shots/` (gitignored).
 
@@ -164,7 +164,7 @@ Temporary fixes: None | list with TEMP tags
 ## Review and merge
 
 - Mark the PR ready for review only after the checks pass and you have reviewed your own diff.
-- Someone other than the author approves before merge. A solo maintainer does a separate review pass in GitHub's "Files changed" tab before merging.
+- Someone other than the author approves before merge. A solo maintainer does a separate review pass in GitHub's "Files changed" tab before merging, and that pass counts as the approval.
 - Reviewers label comments: `blocking:`, `suggestion:`, `question:`, `nit:`. Only `blocking:` stops a merge.
 - Answer every comment: fix it and reply with the commit, or explain why not. Do not resolve a thread you did not open.
 - Fix review feedback in new commits. Do not force-push during review.
