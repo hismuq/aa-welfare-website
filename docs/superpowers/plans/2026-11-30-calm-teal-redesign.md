@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-30-calm-teal-redesign-design.md`
 
-**Superseded in part:** after Task 5 the owner removed the Committee and Membership sections, the office address and the phone number. Skip any step below that builds or checks them; `/links` leads with the WhatsApp button.
+**Superseded:** the site no longer uses this calm teal design. DESIGN.md is the current design (paper and coral, Cormorant Garamond, the monogram plate). Keep this file as history only.
 
 ## Global Constraints
 
