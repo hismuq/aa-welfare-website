@@ -4,7 +4,7 @@
 - Branch: `feature/award-homepage-redesign-muqeet` (continued; see Decisions)
 - Ticket: none, by the owner's choice
 - Approved look: `.superpowers/brainstorm/68435-1796023124/content/glass-direction.html` (local mockup, not committed), with the headline set upright, not italic
-- Superseded in part: after Task 5 the owner removed the Committee and Membership sections, the office address and the phone number. Where this spec describes them, PRODUCT.md and DESIGN.md are current.
+- **Superseded:** the site no longer uses this calm teal design. DESIGN.md is the current design (paper and coral, Cormorant Garamond, the monogram plate). Keep this file as history only.
 
 ## Intent
 

@@ -5,6 +5,8 @@ primary_target: "app/page.tsx"
 related_targets: ["app/links/page.tsx","app/not-found.tsx"]
 ---
 
+**Superseded:** the site no longer uses this teal glass design. DESIGN.md is the current design (paper and coral, Cormorant Garamond, the monogram plate). Keep this file as history only.
+
 Scope: the home page (`/`), Read mode. Related: `/links` (Operate) and the 404 inherit the world.
 
 Audience and job: members arriving from WhatsApp find contact details in seconds; officials and banks find every registration fact without asking. Primary action: "Send a WhatsApp message". Proof: registration number, Act, NGO Darpan ID, the memorandum's principles, the seal. No committee, membership details, office address or phone number, by the owner's decision. Constraints: static export, facts only from `lib/site.ts`, no fundraising wording, no stock photos, kit in `public/assets/` untouched.
