@@ -32,7 +32,20 @@ Upload the contents of `out/` to any web host, or connect the repository to:
 
 - **Vercel**: import the repo; no settings needed.
 - **Netlify**: build command `npm run build`, publish directory `out`.
-- **GitHub Pages / Hostinger / cPanel**: upload the `out/` folder.
+- **Hostinger / cPanel**: upload the `out/` folder.
+
+### GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds and publishes the site on every push to `main`.
+
+1. The repository must be public (free GitHub plan).
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Settings → Pages → Custom domain: the domain, then tick **Enforce HTTPS** once the certificate
+   is issued.
+4. Put the same domain in `public/CNAME` and in `url` in `lib/site.ts`.
+
+The site only works on its custom domain: at `<user>.github.io/aa-welfare-website/` the styles and
+scripts fail to load. GitHub Pages cannot send custom security headers (HSTS, frame blocking).
 
 ## Updating content
 
