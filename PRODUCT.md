@@ -34,7 +34,7 @@ The official website of A & A Welfare Society, a registered society in Tolichowk
 - **No public donation button, payment details or fundraising calls to action**, under the contributions policy above.
 - Not FCRA registered, so it cannot accept foreign contributions.
 - **No committee, membership details, office address or phone number on the site**, by the owner's decision. Verifiers find the governing body and the registered address on NGO Darpan.
-- Pending facts: the real domain is not yet set (`site.url` is a placeholder).
+- The site is served on GitHub Pages at the domain in `site.url` (also set in `public/CNAME`). Change it in both places; canonical URLs, the sitemap and structured data all follow it.
 - English only (`lang="en"`). No other languages have been decided.
 
 ## Brand Commitments

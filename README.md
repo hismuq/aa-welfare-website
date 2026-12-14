@@ -28,6 +28,8 @@ npm run build      # writes the finished site to /out
 npm start          # preview the /out folder locally
 ```
 
+### Other hosts
+
 Upload the contents of `out/` to any web host, or connect the repository to:
 
 - **Vercel**: import the repo; no settings needed.
@@ -75,8 +77,8 @@ A slot with no file simply does not render.
 
 ## Brand and layout
 
-The look is written down in [DESIGN.md](DESIGN.md): the page reads like the Society's register, typed in
-Atkinson Hyperlegible and stamped with its seal. It is built on the taste-skill 2.5.1 design kit, copied
+The look is written down in [DESIGN.md](DESIGN.md): a warm cream page with serif headlines (Cormorant
+Garamond), Inter body text and a sparing coral accent, adapted from the getdesign.md "Claude" design. It is built on the taste-skill 2.5.1 design kit, copied
 into `public/assets/` (do not edit those files). Colours, fonts and type sizes are the `:root` block in
 `app/layout.tsx` (the fonts load through `next/font`); page CSS is in `app/globals.css`. Logo files and the
 seal are in `public/`.
